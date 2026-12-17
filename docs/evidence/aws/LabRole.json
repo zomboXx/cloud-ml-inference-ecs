@@ -1,0 +1,89 @@
+{
+  "captured_at": "2026-12-18T04:08:32.200044+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "Path": "/",
+    "RoleName": "LabRole",
+    "RoleId": "AROA5FTZD6H336IXEXVXI",
+    "Arn": "arn:aws:iam::905418371575:role/LabRole",
+    "CreateDate": "2026-12-10 16:46:18+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::905418371575:role/LabRole",
+            "Service": [
+              "codedeploy.amazonaws.com",
+              "secretsmanager.amazonaws.com",
+              "codewhisperer.amazonaws.com",
+              "sqs.amazonaws.com",
+              "redshift.amazonaws.com",
+              "ecs.amazonaws.com",
+              "ssm.amazonaws.com",
+              "credentials.iot.amazonaws.com",
+              "kms.amazonaws.com",
+              "batch.amazonaws.com",
+              "sagemaker.amazonaws.com",
+              "scheduler.amazonaws.com",
+              "elasticmapreduce.amazonaws.com",
+              "cloudtrail.amazonaws.com",
+              "deepracer.amazonaws.com",
+              "glue.amazonaws.com",
+              "states.amazonaws.com",
+              "elasticbeanstalk.amazonaws.com",
+              "firehose.amazonaws.com",
+              "events.amazonaws.com",
+              "codecommit.amazonaws.com",
+              "iotevents.amazonaws.com",
+              "logs.amazonaws.com",
+              "rds.amazonaws.com",
+              "servicecatalog.amazonaws.com",
+              "kinesisanalytics.amazonaws.com",
+              "dynamodb.amazonaws.com",
+              "forecast.amazonaws.com",
+              "cognito-idp.amazonaws.com",
+              "eks-fargate-pods.amazonaws.com",
+              "sns.amazonaws.com",
+              "backup.amazonaws.com",
+              "iotanalytics.amazonaws.com",
+              "pipes.amazonaws.com",
+              "kinesis.amazonaws.com",
+              "ecs-tasks.amazonaws.com",
+              "databrew.amazonaws.com",
+              "autoscaling.amazonaws.com",
+              "ec2.application-autoscaling.amazonaws.com",
+              "resource-groups.amazonaws.com",
+              "s3.amazonaws.com",
+              "cloudformation.amazonaws.com",
+              "elasticfilesystem.amazonaws.com",
+              "iot.amazonaws.com",
+              "ec2.amazonaws.com",
+              "application-autoscaling.amazonaws.com",
+              "elasticloadbalancing.amazonaws.com",
+              "rekognition.amazonaws.com",
+              "lambda.amazonaws.com",
+              "athena.amazonaws.com",
+              "eks.amazonaws.com",
+              "apigateway.amazonaws.com"
+            ]
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "Description": "",
+    "MaxSessionDuration": 3600,
+    "MaxSigninSessionDuration": 3600,
+    "Tags": [
+      {
+        "Key": "cloudlab",
+        "Value": "c240753a6036346l19059705t1w905418371575"
+      }
+    ],
+    "RoleLastUsed": {}
+  }
+}

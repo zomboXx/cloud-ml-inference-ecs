@@ -1,0 +1,81 @@
+{
+  "captured_at": "2026-12-18T04:09:23.739221+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "StackId": "arn:aws:cloudformation:us-east-1:905418371575:stack/ml-inference-foundation/04a81470-fa5e-11f1-b5af-0e56f797eac1",
+    "StackName": "ml-inference-foundation",
+    "Description": "Learner Lab ML foundations; references existing roles only",
+    "Parameters": [
+      {
+        "ParameterKey": "Project",
+        "ParameterValue": "cloud-ml-inference-ecs"
+      },
+      {
+        "ParameterKey": "Owner",
+        "ParameterValue": "24110296"
+      }
+    ],
+    "CreationTime": "2026-12-17 21:08:33.791000+00:00",
+    "RollbackConfiguration": {},
+    "StackStatus": "CREATE_COMPLETE",
+    "DisableRollback": false,
+    "DeploymentConfig": {
+      "Mode": "STANDARD",
+      "DisableRollback": false
+    },
+    "NotificationARNs": [],
+    "Outputs": [
+      {
+        "OutputKey": "Subnet1",
+        "OutputValue": "subnet-0bbec5a5150c131ef"
+      },
+      {
+        "OutputKey": "Subnet2",
+        "OutputValue": "subnet-0d3129822039eb40a"
+      },
+      {
+        "OutputKey": "ClientSecurityGroup",
+        "OutputValue": "sg-062a164bf44412d2a"
+      },
+      {
+        "OutputKey": "Bucket",
+        "OutputValue": "cloud-ml-inference-ecs-905418371575-us-east-1"
+      },
+      {
+        "OutputKey": "Vpc",
+        "OutputValue": "vpc-08cf28bf1440a4d61"
+      },
+      {
+        "OutputKey": "Cluster",
+        "OutputValue": "cloud-ml-inference-ecs"
+      },
+      {
+        "OutputKey": "RepositoryUri",
+        "OutputValue": "905418371575.dkr.ecr.us-east-1.amazonaws.com/cloud-ml-inference-ecs"
+      }
+    ],
+    "RoleARN": "arn:aws:iam::905418371575:role/LabRole",
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "cloud-ml-inference-ecs"
+      },
+      {
+        "Key": "Owner",
+        "Value": "24110296"
+      }
+    ],
+    "EnableTerminationProtection": false,
+    "DriftInformation": {
+      "StackDriftStatus": "NOT_CHECKED"
+    },
+    "LastOperations": [
+      {
+        "OperationType": "CREATE_STACK",
+        "OperationId": "04ad1d80-fa5e-11f1-b5af-0e56f797eac1"
+      }
+    ]
+  }
+}

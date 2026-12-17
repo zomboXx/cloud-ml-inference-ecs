@@ -1,0 +1,35 @@
+{
+  "captured_at": "2026-12-18T04:08:33.700995+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "Parameters": [
+      {
+        "ParameterKey": "Project",
+        "DefaultValue": "cloud-ml-inference-ecs",
+        "NoEcho": false
+      },
+      {
+        "ParameterKey": "Owner",
+        "DefaultValue": "24110296",
+        "NoEcho": false
+      }
+    ],
+    "Description": "Learner Lab ML foundations; references existing roles only",
+    "ResponseMetadata": {
+      "RequestId": "43a2b8e7-a69a-41d8-9470-ffd03e06bf08",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "43a2b8e7-a69a-41d8-9470-ffd03e06bf08",
+        "strict-transport-security": "max-age=47304000; includeSubDomains",
+        "cache-control": "no-store, no-cache",
+        "date": "Thu, 17 Dec 2026 21:08:33 GMT",
+        "content-type": "text/xml",
+        "content-length": "720",
+        "connection": "keep-alive"
+      },
+      "RetryAttempts": 0
+    }
+  }
+}

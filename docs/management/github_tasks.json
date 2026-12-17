@@ -1,0 +1,156 @@
+[
+  {
+    "task_id": "S1-01",
+    "sprint": 1,
+    "title": "Đối chiếu yêu cầu và checkpoint từ nguồn gốc",
+    "estimate_hours": 1,
+    "status": "done",
+    "number": 12,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/12",
+    "milestone": 1,
+    "parent_issue": 1
+  },
+  {
+    "task_id": "S1-02",
+    "sprint": 1,
+    "title": "Xác định phạm vi Discord và model toxicity tiếng Anh",
+    "estimate_hours": 2,
+    "status": "done",
+    "number": 13,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/13",
+    "milestone": 1,
+    "parent_issue": 1
+  },
+  {
+    "task_id": "S1-03",
+    "sprint": 1,
+    "title": "Thiết kế kiến trúc v1, mạng và tagging",
+    "estimate_hours": 2,
+    "status": "done",
+    "number": 14,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/14",
+    "milestone": 1,
+    "parent_issue": 3
+  },
+  {
+    "task_id": "S1-04",
+    "sprint": 1,
+    "title": "Thiết lập Git, milestone, labels và Kanban",
+    "estimate_hours": 1,
+    "status": "done",
+    "number": 15,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/15",
+    "milestone": 1,
+    "parent_issue": 4
+  },
+  {
+    "task_id": "S1-05",
+    "sprint": 1,
+    "title": "Kiểm tra LabRole và tạo nền tảng AWS",
+    "estimate_hours": 2,
+    "status": "blocked",
+    "number": 16,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/16",
+    "milestone": 1,
+    "parent_issue": 5
+  },
+  {
+    "task_id": "S1-06",
+    "sprint": 1,
+    "title": "Xác nhận worklog cá nhân và báo cáo tuần 1",
+    "estimate_hours": 1,
+    "status": "blocked",
+    "number": 17,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/17",
+    "milestone": 1,
+    "parent_issue": 6
+  },
+  {
+    "task_id": "S2-01",
+    "sprint": 2,
+    "title": "Chuẩn bị ONNX model và tokenizer có kiểm tra hash",
+    "estimate_hours": 2,
+    "status": "in-progress",
+    "number": 18,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/18",
+    "milestone": 2,
+    "parent_issue": 7
+  },
+  {
+    "task_id": "S2-02",
+    "sprint": 2,
+    "title": "Xây API FastAPI cho toxicity và kiểm tra đầu vào",
+    "estimate_hours": 3,
+    "status": "in-progress",
+    "number": 19,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/19",
+    "milestone": 2,
+    "parent_issue": 8
+  },
+  {
+    "task_id": "S2-03",
+    "sprint": 2,
+    "title": "Xây chính sách spam và cache có giới hạn",
+    "estimate_hours": 2,
+    "status": "in-progress",
+    "number": 20,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/20",
+    "milestone": 2,
+    "parent_issue": 8
+  },
+  {
+    "task_id": "S2-04",
+    "sprint": 2,
+    "title": "Build và kiểm tra container Linux",
+    "estimate_hours": 1.5,
+    "status": "blocked",
+    "number": 21,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/21",
+    "milestone": 2,
+    "parent_issue": 8
+  },
+  {
+    "task_id": "S2-05",
+    "sprint": 2,
+    "title": "Lưu image ECR và model S3 trong Learner Lab",
+    "estimate_hours": 1.5,
+    "status": "blocked",
+    "number": 22,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/22",
+    "milestone": 2,
+    "parent_issue": 8
+  },
+  {
+    "task_id": "S2-06",
+    "sprint": 2,
+    "title": "Triển khai ECS Fargate và ALB, kiểm tra API",
+    "estimate_hours": 3,
+    "status": "blocked",
+    "number": 23,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/23",
+    "milestone": 2,
+    "parent_issue": 8
+  },
+  {
+    "task_id": "S2-07",
+    "sprint": 2,
+    "title": "Thu thập minh chứng thành phần và cleanup",
+    "estimate_hours": 1,
+    "status": "blocked",
+    "number": 24,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/24",
+    "milestone": 2,
+    "parent_issue": 8
+  },
+  {
+    "task_id": "S2-08",
+    "sprint": 2,
+    "title": "Báo cáo tuần 2, worklog và AI Declaration",
+    "estimate_hours": 1.5,
+    "status": "in-progress",
+    "number": 25,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/25",
+    "milestone": 2,
+    "parent_issue": 6
+  }
+]

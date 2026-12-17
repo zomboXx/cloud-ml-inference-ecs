@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-12-18T04:08:30.909539+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "UserId": "AROA5FTZD6H35PXNER4T7:user5658193=24110296@student.hcmute.edu.vn",
+    "Account": "905418371575",
+    "Arn": "arn:aws:sts::905418371575:assumed-role/voclabs/user5658193=24110296@student.hcmute.edu.vn",
+    "ResponseMetadata": {
+      "RequestId": "56f78e45-983b-49b5-993f-44e54544a5e2",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "56f78e45-983b-49b5-993f-44e54544a5e2",
+        "x-amz-sts-extended-request-id": "MTp1cy1lYXN0LTE6UzoxNzk3NTQxNzEwMjk0OlI6T0YxNTFRVXc=",
+        "content-type": "text/xml",
+        "content-length": "498",
+        "date": "Thu, 17 Dec 2026 21:08:30 GMT"
+      },
+      "RetryAttempts": 0
+    }
+  }
+}

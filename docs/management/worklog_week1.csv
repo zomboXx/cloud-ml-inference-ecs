@@ -1,0 +1,7 @@
+﻿student,student_id,checkpoint_week,actual_date_pending_student,task,work,role,estimated_hours_not_actual,actual_hours_pending_student,evidence,note
+Nguyễn Đức Phát,24110296,1,,S1-01,Đối chiếu yêu cầu và checkpoint từ nguồn gốc,Solo,1,,https://github.com/zomboXx/cloud-ml-inference-ecs/issues/12,Ngày/giờ thực do sinh viên bổ sung; không chuyển estimate thành giờ thực. Có hỗ trợ Codex.
+Nguyễn Đức Phát,24110296,1,,S1-02,Xác định phạm vi Discord và model toxicity tiếng Anh,Solo,2,,https://github.com/zomboXx/cloud-ml-inference-ecs/issues/13,Ngày/giờ thực do sinh viên bổ sung; không chuyển estimate thành giờ thực. Có hỗ trợ Codex.
+Nguyễn Đức Phát,24110296,1,,S1-03,"Thiết kế kiến trúc v1, mạng và tagging",Solo,2,,https://github.com/zomboXx/cloud-ml-inference-ecs/issues/14,Ngày/giờ thực do sinh viên bổ sung; không chuyển estimate thành giờ thực. Có hỗ trợ Codex.
+Nguyễn Đức Phát,24110296,1,,S1-04,"Thiết lập Git, milestone, labels và Kanban",Solo,1,,https://github.com/zomboXx/cloud-ml-inference-ecs/issues/15,Ngày/giờ thực do sinh viên bổ sung; không chuyển estimate thành giờ thực. Có hỗ trợ Codex.
+Nguyễn Đức Phát,24110296,1,,S1-05,Kiểm tra LabRole và tạo nền tảng AWS,Solo,2,,https://github.com/zomboXx/cloud-ml-inference-ecs/issues/16,Ngày/giờ thực do sinh viên bổ sung; không chuyển estimate thành giờ thực. Có hỗ trợ Codex.
+Nguyễn Đức Phát,24110296,1,,S1-06,Xác nhận worklog cá nhân và báo cáo tuần 1,Solo,1,,https://github.com/zomboXx/cloud-ml-inference-ecs/issues/17,Ngày/giờ thực do sinh viên bổ sung; không chuyển estimate thành giờ thực. Có hỗ trợ Codex.
