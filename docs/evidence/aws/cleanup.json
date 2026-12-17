@@ -1,0 +1,27 @@
+{
+  "captured_at": "2026-12-18T04:30:50.006669+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "status": "project stacks deleted; temporary builder terminated",
+    "stacks": [
+      {
+        "StackId": "arn:aws:cloudformation:us-east-1:905418371575:stack/c240753a6036346l19059705t1w905418371575/3495ddc0-f4b9-11f1-b2e8-12ffe1574bd5",
+        "StackName": "c240753a6036346l19059705t1w905418371575",
+        "TemplateDescription": "associate Learner Lab template (academy)",
+        "CreationTime": "2026-12-10 16:46:11.405000+00:00",
+        "StackStatus": "CREATE_COMPLETE",
+        "DriftInformation": {
+          "StackDriftStatus": "NOT_CHECKED"
+        },
+        "LastOperations": [
+          {
+            "OperationType": "CREATE_STACK",
+            "OperationId": "3496ef30-f4b9-11f1-b2e8-12ffe1574bd5"
+          }
+        ]
+      }
+    ]
+  }
+}
