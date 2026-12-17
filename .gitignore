@@ -17,3 +17,7 @@ _project_delivery_2026-12-18/
 *.log
 evidence-private/
 results/
+
+# Private reference material and submission reports stay outside the public repository.
+/docs/references/
+/docs/reports/

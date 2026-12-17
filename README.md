@@ -6,15 +6,6 @@
 
 ![Kiến trúc v1; gateway Discord là kế hoạch tuần 3](docs/architecture-v1.png)
 
-## Báo cáo checkpoint
-
-| Checkpoint | Word | PDF | Markdown |
-| --- | --- | --- | --- |
-| Tuần 1, 6 trang, bổ sung sau hạn | [Word](docs/reports/week1.docx) | [PDF](docs/reports/week1.pdf) | [Nội dung](docs/reports/week1.md) |
-| Tuần 2, 8 trang, core AWS đã kiểm chứng | [Word](docs/reports/week2.docx) | [PDF](docs/reports/week2.pdf) | [Nội dung](docs/reports/week2.md) |
-
-Đã có phần kỹ thuật, ảnh Console và link issue/commit. Ngày/giờ thực tế trong worklog đang chờ sinh viên bổ sung trước khi nộp; chưa nộp lên projects-fit. Tài nguyên tính phí của phiên kiểm chứng đã cleanup và có [kết quả kiểm tra](docs/evidence/aws/cleanup-verification.json).
-
 ## Model và API
 
 Model gốc [unitary/toxic-bert](https://huggingface.co/unitary/toxic-bert), license Apache-2.0; dự án dùng bản [ONNX FP32 do Xenova chuyển đổi](https://huggingface.co/Xenova/toxic-bert), revision cố định `65cbc2607cb7fad64f98d1e8a5a3d1f8577895fd`. Không nhận công tự huấn luyện hoặc tự export weights. Script tải đối chiếu hash upstream; artifact không commit vào Git.
