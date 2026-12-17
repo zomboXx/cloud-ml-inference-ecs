@@ -1,0 +1,6 @@
+Recorded from the actual local test run on 18/12/2026 (Asia/Ho_Chi_Minh).
+Command: .venv\Scripts\python.exe -m pytest -q
+................. [100%]
+17 passed in 4.27s
+
+This is a transcription of the tool output, not an AWS screenshot or a model-quality benchmark.

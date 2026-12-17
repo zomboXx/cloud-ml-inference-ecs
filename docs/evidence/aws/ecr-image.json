@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-18T04:16:38.770107+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": [
+    {
+      "registryId": "905418371575",
+      "repositoryName": "cloud-ml-inference-ecs",
+      "imageDigest": "sha256:536edd43b1cfe3f906726d03e51921aa9b73bf21ae5e3e760d28319b93065982",
+      "imageTags": [
+        "week2-20261217211143"
+      ],
+      "imageSizeInBytes": 521417737,
+      "imagePushedAt": "2026-12-18 04:16:22.297000+07:00",
+      "imageManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "artifactMediaType": "application/vnd.docker.container.image.v1+json",
+      "imageStatus": "ACTIVE"
+    }
+  ]
+}

@@ -1,60 +1,84 @@
-# ML inference API on ECS Fargate
+# English toxicity inference on ECS Fargate
 
-Đồ án Phase 1: FastAPI + ONNX Runtime CPU, ECS Fargate + ALB, auto scaling theo request và benchmark so sánh SageMaker. Môi trường triển khai: AWS Academy Learner Lab, `us-east-1` hoặc `us-west-2`, role có sẵn `LabRole`.
+Đồ án: **Deploying an ML inference API (FastAPI + ONNX Runtime) on ECS with auto scaling**. Ngữ cảnh là kiểm duyệt tin nhắn tiếng Anh cho Discord; checkpoint tuần 2 triển khai phần API cốt lõi trên AWS Academy Learner Lab. Sinh viên: Nguyễn Đức Phát, 24110296, solo, lớp CLCO332779_04. GVHD: Huỳnh Xuân Phụng.
 
-## Bản khởi đầu chạy cục bộ
+[Phạm vi](docs/SCOPE.md) · [Kanban](docs/management/KANBAN.md) · [Issues](https://github.com/zomboXx/cloud-ml-inference-ecs/issues) · [Milestones](https://github.com/zomboXx/cloud-ml-inference-ecs/milestones) · [Bằng chứng](docs/EVIDENCE.md) · [Trạng thái kiểm chứng](docs/STATUS.md)
 
-Model: StandardScaler + LogisticRegression trên bộ ảnh chữ số `load_digits` của scikit-learn. Mỗi ảnh 8×8 có 64 mức xám trong khoảng 0–16, lớp đầu ra 0–9. Đây là baseline nhỏ để kiểm chứng hạ tầng; không phải model MNIST hay model nhận ảnh chụp tùy ý. Tách train/test có stratify, seed 42; chỉ fit trên train. Script kiểm tra đầu ra ONNX khớp scikit-learn trên toàn bộ test split trước khi lưu artifact.
+![Kiến trúc v1; gateway Discord là kế hoạch tuần 3](docs/architecture-v1.png)
 
-Yêu cầu Python 3.12 và [uv](https://docs.astral.sh/uv/). Chạy tại thư mục repo trong PowerShell:
+## Model và API
+
+Model gốc [unitary/toxic-bert](https://huggingface.co/unitary/toxic-bert), license Apache-2.0; dự án dùng bản [ONNX FP32 do Xenova chuyển đổi](https://huggingface.co/Xenova/toxic-bert), revision cố định `65cbc2607cb7fad64f98d1e8a5a3d1f8577895fd`. Không nhận công tự huấn luyện hoặc tự export weights. Script tải đối chiếu hash upstream; artifact không commit vào Git.
+
+- `GET /health`: chỉ ready sau khi kiểm tra hash, nạp và warm-up ONNX CPU.
+- `POST /predict`: `{"texts":["Thank you for your help."]}`, từ 1–8 texts, mỗi text 1–4.000 ký tự.
+- Output: sáu scores multi-label (sigmoid), cờ `truncated`, revision, SHA-256 và thời gian xử lý model. Giới hạn 128 token/text; không coi phần bị cắt là an toàn.
+- `/ping` và `/invocations` là alias chuẩn bị cho SageMaker; không chứng minh đã có SageMaker endpoint.
+- Model nhận diện toxicity tiếng Anh, không xác định bot của đối thủ, sentiment tiêu cực, spam hoặc scam. Spam/cache là lớp quy tắc độc lập trong `app/policy.py`.
+
+## Chạy local
+
+Python 3.12 và [uv](https://docs.astral.sh/uv/), tại thư mục repo trong PowerShell:
 
 ```powershell
 $env:UV_CACHE_DIR = Join-Path $env:TEMP 'cloud-ml-ecs-uv-cache'
-uv sync --frozen --extra train --extra test
-uv run --no-sync python scripts/train_export.py
+uv sync --frozen --extra test --extra aws
+uv run --no-sync python scripts/download_model.py
 uv run --no-sync pytest -q
 uv run --no-sync uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Mở terminal khác tại repo:
+Terminal khác:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/health
-$requestBody = Get-Content examples/request.json -Raw
-Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'application/json' -Body $requestBody | ConvertTo-Json -Depth 5
+$mlRequest = '{"texts":["Thank you for your help.","You are a stupid idiot."]}'
+Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'application/json' -Body $mlRequest | ConvertTo-Json -Depth 6
 ```
 
-Swagger: <http://127.0.0.1:8000/docs>. `POST /predict` nhận `{"instances": [[64 giá trị pixel]]}`, tối đa 64 ảnh/request. Trả label, xác suất theo thứ tự lớp 0–9, SHA-256 model và thời gian chạy ONNX. `inference_ms` chỉ đo session ONNX, không phải latency toàn request. Đầu vào sai trả HTTP 422. Model được nạp và warm up lúc startup; thiếu model thì process không khởi động.
+Swagger: <http://127.0.0.1:8000/docs>. Kết quả 17 tests là kiểm tra chức năng, không phải đánh giá accuracy/F1 đại diện. Prototype chữ số trước đó được giữ trong lịch sử commit `b3da7ab`; không dùng số liệu chữ số cho model toxicity.
 
-Dòng `UV_CACHE_DIR` dùng cache riêng để tránh xung đột cache uv đã gặp trên máy phát triển. Request mẫu dự kiến trả chữ số **5**. Đây là nhãn của ảnh test, không phải giá trị được hardcode trong API.
+## Container
 
-`models/digits.onnx` và `models/metadata.json` được sinh cục bộ, không commit. Khi benchmark ECS và SageMaker, dùng cùng một artifact từ S3 và kiểm tra SHA-256; không train lại độc lập cho mỗi nhánh. Dataset: [scikit-learn load_digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html), [UCI nguồn gốc và license CC BY 4.0](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits). Giữ ghi công nguồn khi sử dụng/phân phối dữ liệu.
-
-## Docker
-
-Tạo model trước khi build. Docker Desktop cần chạy Linux containers.
+Sau khi tải model, với Docker Linux Engine đang hoạt động:
 
 ```powershell
 docker build --platform linux/amd64 -t cloud-ml-inference-ecs:local .
 docker run --rm --name ml-api -p 127.0.0.1:8000:8000 cloud-ml-inference-ecs:local
 ```
 
-Chạy lại hai request trên để kiểm tra container. Dừng bằng `docker stop ml-api`. Image chỉ cài dependencies runtime đã khóa hash, chạy user không có quyền root, một worker và một ONNX intra-op thread. Giữ một thread làm điểm khởi đầu; đo tải rồi mới điều chỉnh tài nguyên và concurrency. ALB/ECS dùng `/health` cổng 8000.
+Image dùng Python 3.12-slim, dependencies khóa hash, user không root, một worker, ONNX một intra-op thread. Máy phát triển chưa chạy được Docker Engine; lần kiểm chứng 18/12 build/run container trên EC2 tạm trong Learner Lab, lưu SSM output nguyên gốc.
 
-Khi đổi dependencies, cập nhật lockfile và requirements trước khi build:
+## Dựng AWS Learner Lab
+
+Chỉ dùng `us-east-1`/`us-west-2`, `LabRole` và `LabInstanceProfile` có sẵn. Script kiểm tra session `voclabs`, không dùng tài khoản cá nhân. Mỗi lần mở lab phải nhập temporary credentials mới qua cửa sổ cục bộ; không gửi vào chat/Git.
 
 ```powershell
-uv lock
-uv export --frozen --no-dev --no-emit-project --output-file requirements.txt
+uv run --no-sync python scripts/configure_lab.py
+uv run --no-sync python infra/templates.py
+uv run --no-sync python scripts/aws_lab.py foundation
+uv run --no-sync python scripts/aws_lab.py start-builder
+uv run --no-sync python scripts/aws_lab.py build
+uv run --no-sync python scripts/aws_lab.py deploy
+uv run --no-sync python scripts/aws_lab.py test
 ```
 
-## Lộ trình Phase 1
+Các bước thực hiện: VPC hai AZ, S3 private, ECR, ECS cluster → EC2 t3.small tạm qua SSM → upload model/build source lên S3 → Docker build/run/push ECR → Fargate 1 vCPU/4 GiB sau ALB nội bộ → smoke test từ client trong VPC. Model đóng gói trong image; S3 giữ bản gốc. SG client không mở inbound; task chỉ nhận port 8000 từ ALB. Policy scaling min 1/max 2, target 600 requests/target/phút là điểm khởi đầu chưa benchmark.
 
-1. Kiểm chứng local API, model và Docker; lưu kết quả thực tế.
-2. Kiểm tra region, budget, LabRole, quyền ECS/Fargate, ECR, ALB, S3 và SageMaker trong Learner Lab.
-3. Viết IaC tham chiếu role có sẵn; push image ECR và dựng ECS + ALB. SG task chỉ mở từ SG ALB. Gắn tag Project/Owner.
-4. Bổ sung Application Auto Scaling theo `ALBRequestCountPerTarget`, CloudWatch logs/metrics. Đo baseline rồi chọn target và min/max task theo quota/budget.
-5. Benchmark p50/p95/p99, throughput, lỗi, scale out/in; so sánh SageMaker với cùng model, payload, tải và điều kiện đo được ghi rõ.
-6. Hoàn thiện deploy/cleanup có thể tái lập, chi phí thực, minh chứng gốc, báo cáo, demo, worklog và AI Declaration.
+Script lưu state triển khai cục bộ trong `evidence-private/` (bị ignore), không chứa credentials. Các kết quả kiểm chứng được lưu tại `docs/evidence/aws/`, có account/region/time. Bộ script hỗ trợ tạo lại sau cleanup; chưa phải bộ update/rollback tổng quát cho hệ thống production.
 
-Xem [trạng thái kiểm chứng](docs/STATUS.md). Chưa có kết quả AWS hoặc benchmark cloud ở bản khởi đầu. Không đưa credentials vào repo; chỉ cấu hình temporary credentials Learner Lab ngoài source. API ban đầu chưa có xác thực: dùng local hoặc hạn chế nguồn truy cập ALB trong buổi lab trước khi mở endpoint ra mạng.
+## Cleanup bắt buộc sau phiên
+
+```powershell
+uv run --no-sync python scripts/aws_lab.py cleanup
+```
+
+Xóa stack API, terminate EC2 tạm, xóa objects trong đúng bucket của dự án và xóa foundation stack/ECR. Script kiểm tra account, tên bucket và tag instance trước khi dọn. Không xóa tài nguyên khác của lab. Bằng chứng được lưu trong Git trước khi kết thúc; ảnh/log mô tả trạng thái tại thời điểm kiểm chứng, không khẳng định endpoint luôn online.
+
+Budget ban đầu 50 USD do sinh viên xác nhận; cần xem lại dashboard sau phiên vì billing cập nhật trễ. Không mặc định hết phiên lab thì ALB/ECR/S3 và mọi tài nguyên khác tự hết phí. Credit cá nhân không dùng thay Learner Lab.
+
+## Workload, worklog và AI
+
+[Worklog tuần 1](docs/management/worklog_week1.csv) và [tuần 2](docs/management/worklog_week2.csv) giữ estimate tách biệt ngày/giờ thực. Người học chưa xác nhận thời gian chi tiết, nên chưa tự ghi đủ 8 giờ/tuần. Xem [quy trình và AI Declaration](docs/management/PROCESS.md).
+
+Codex hỗ trợ source/tests/templates, kiểm tra, minh chứng và tài liệu trong phiên do sinh viên cung cấp. Sinh viên cần tự chạy lại, hiểu và giải thích trước khi nộp/bảo vệ. Gateway Discord, benchmark tải và so sánh SageMaker là các đầu việc tiếp theo; không ghi là đã hoàn thành khi chưa có minh chứng.

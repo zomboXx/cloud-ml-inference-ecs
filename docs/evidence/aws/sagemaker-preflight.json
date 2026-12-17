@@ -1,0 +1,40 @@
+{
+  "captured_at": "2026-12-18T04:13:46.538038+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "data": {
+    "endpoint_quotas": [
+      {
+        "name": "ml.m5.xlarge for endpoint usage",
+        "value": 30.0
+      },
+      {
+        "name": "ml.m5.large for endpoint usage",
+        "value": 30.0
+      },
+      {
+        "name": "ml.t2.medium for endpoint usage",
+        "value": 30.0
+      }
+    ],
+    "sagemaker_list_endpoints": {
+      "Endpoints": [],
+      "ResponseMetadata": {
+        "RequestId": "3ad7912e-3964-4318-a739-57429fa5b8ac",
+        "HTTPStatusCode": 200,
+        "HTTPHeaders": {
+          "x-amzn-requestid": "3ad7912e-3964-4318-a739-57429fa5b8ac",
+          "strict-transport-security": "max-age=47304000; includeSubDomains",
+          "x-frame-options": "DENY",
+          "content-security-policy": "frame-ancestors 'none'",
+          "cache-control": "no-cache, no-store, must-revalidate",
+          "x-content-type-options": "nosniff",
+          "content-type": "application/x-amz-json-1.1",
+          "content-length": "16",
+          "date": "Thu, 17 Dec 2026 21:13:45 GMT"
+        },
+        "RetryAttempts": 0
+      }
+    }
+  }
+}

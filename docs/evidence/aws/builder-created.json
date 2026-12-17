@@ -1,0 +1,143 @@
+{
+  "captured_at": "2026-12-18T04:10:00.270949+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "Architecture": "x86_64",
+    "BlockDeviceMappings": [],
+    "ClientToken": "d2e26204-450e-4049-8842-4ac4b98ce89d",
+    "EbsOptimized": false,
+    "EnaSupport": true,
+    "Hypervisor": "xen",
+    "IamInstanceProfile": {
+      "Arn": "arn:aws:iam::905418371575:instance-profile/LabInstanceProfile",
+      "Id": "AIPA5FTZD6H3XPKZUIRNS"
+    },
+    "NetworkInterfaces": [
+      {
+        "Attachment": {
+          "AttachTime": "2026-12-17 21:09:59+00:00",
+          "AttachmentId": "eni-attach-01aaaf4575547c10f",
+          "DeleteOnTermination": true,
+          "DeviceIndex": 0,
+          "Status": "attaching",
+          "NetworkCardIndex": 0
+        },
+        "Description": "",
+        "Groups": [
+          {
+            "GroupId": "sg-062a164bf44412d2a",
+            "GroupName": "ml-inference-foundation-ClientSecurityGroup-L4FT9Ce7qc9s"
+          }
+        ],
+        "Ipv6Addresses": [],
+        "MacAddress": "0a:ff:e2:ae:73:45",
+        "NetworkInterfaceId": "eni-0d71f363b42c93b57",
+        "OwnerId": "905418371575",
+        "PrivateDnsName": "ip-10-42-1-204.ec2.internal",
+        "PrivateIpAddress": "10.42.1.204",
+        "PrivateIpAddresses": [
+          {
+            "Primary": true,
+            "PrivateDnsName": "ip-10-42-1-204.ec2.internal",
+            "PrivateIpAddress": "10.42.1.204"
+          }
+        ],
+        "SourceDestCheck": true,
+        "Status": "in-use",
+        "SubnetId": "subnet-0bbec5a5150c131ef",
+        "VpcId": "vpc-08cf28bf1440a4d61",
+        "InterfaceType": "interface",
+        "Operator": {
+          "Managed": false
+        }
+      }
+    ],
+    "RootDeviceName": "/dev/xvda",
+    "RootDeviceType": "ebs",
+    "SecurityGroups": [
+      {
+        "GroupId": "sg-062a164bf44412d2a",
+        "GroupName": "ml-inference-foundation-ClientSecurityGroup-L4FT9Ce7qc9s"
+      }
+    ],
+    "SourceDestCheck": true,
+    "StateReason": {
+      "Code": "pending",
+      "Message": "pending"
+    },
+    "Tags": [
+      {
+        "Key": "Owner",
+        "Value": "24110296"
+      },
+      {
+        "Key": "Project",
+        "Value": "cloud-ml-inference-ecs"
+      },
+      {
+        "Key": "Name",
+        "Value": "ml-temporary-builder"
+      }
+    ],
+    "VirtualizationType": "hvm",
+    "CpuOptions": {
+      "CoreCount": 1,
+      "ThreadsPerCore": 2
+    },
+    "CapacityReservationSpecification": {
+      "CapacityReservationPreference": "open"
+    },
+    "MetadataOptions": {
+      "State": "pending",
+      "HttpTokens": "required",
+      "HttpPutResponseHopLimit": 2,
+      "HttpEndpoint": "enabled",
+      "HttpProtocolIpv6": "disabled",
+      "InstanceMetadataTags": "disabled"
+    },
+    "EnclaveOptions": {
+      "Enabled": false
+    },
+    "BootMode": "uefi-preferred",
+    "PrivateDnsNameOptions": {
+      "HostnameType": "ip-name",
+      "EnableResourceNameDnsARecord": false,
+      "EnableResourceNameDnsAAAARecord": false
+    },
+    "MaintenanceOptions": {
+      "AutoRecovery": "default",
+      "RebootMigration": "default"
+    },
+    "CurrentInstanceBootMode": "uefi",
+    "Operator": {
+      "Managed": false
+    },
+    "InstanceId": "i-0ed4eb67eca63768c",
+    "ImageId": "ami-00f520ee0512d18fc",
+    "State": {
+      "Code": 0,
+      "Name": "pending"
+    },
+    "PrivateDnsName": "ip-10-42-1-204.ec2.internal",
+    "PublicDnsName": "",
+    "StateTransitionReason": "",
+    "AmiLaunchIndex": 0,
+    "ProductCodes": [],
+    "InstanceType": "t3.small",
+    "LaunchTime": "2026-12-17 21:09:59+00:00",
+    "Placement": {
+      "AvailabilityZoneId": "use1-az4",
+      "GroupName": "",
+      "Tenancy": "default",
+      "AvailabilityZone": "us-east-1a"
+    },
+    "Monitoring": {
+      "State": "disabled"
+    },
+    "SubnetId": "subnet-0bbec5a5150c131ef",
+    "VpcId": "vpc-08cf28bf1440a4d61",
+    "PrivateIpAddress": "10.42.1.204"
+  }
+}

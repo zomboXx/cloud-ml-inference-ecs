@@ -1,0 +1,63 @@
+{
+  "captured_at": "2026-12-18T04:17:10.313453+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "Parameters": [
+      {
+        "ParameterKey": "Subnet1",
+        "NoEcho": false
+      },
+      {
+        "ParameterKey": "Project",
+        "DefaultValue": "cloud-ml-inference-ecs",
+        "NoEcho": false
+      },
+      {
+        "ParameterKey": "Subnet2",
+        "NoEcho": false
+      },
+      {
+        "ParameterKey": "ClientSecurityGroup",
+        "NoEcho": false
+      },
+      {
+        "ParameterKey": "Owner",
+        "DefaultValue": "24110296",
+        "NoEcho": false
+      },
+      {
+        "ParameterKey": "LabRoleArn",
+        "NoEcho": false
+      },
+      {
+        "ParameterKey": "VpcId",
+        "NoEcho": false
+      },
+      {
+        "ParameterKey": "ClusterName",
+        "NoEcho": false
+      },
+      {
+        "ParameterKey": "ImageUri",
+        "NoEcho": false
+      }
+    ],
+    "Description": "English toxicity API on ECS Fargate and internal ALB",
+    "ResponseMetadata": {
+      "RequestId": "935708e8-3fcc-47e4-8da8-b79185975e8e",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "935708e8-3fcc-47e4-8da8-b79185975e8e",
+        "strict-transport-security": "max-age=47304000; includeSubDomains",
+        "cache-control": "no-store, no-cache",
+        "date": "Thu, 17 Dec 2026 21:17:09 GMT",
+        "content-type": "text/xml",
+        "content-length": "1481",
+        "connection": "keep-alive"
+      },
+      "RetryAttempts": 0
+    }
+  }
+}

@@ -1,6 +1,6 @@
 [project]
 name = "cloud-ml-inference-ecs"
-version = "0.1.0"
+version = "0.2.0"
 description = "CPU ONNX inference API for an AWS Academy ECS Fargate project"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -8,11 +8,14 @@ dependencies = [
     "numpy>=2,<3",
     "onnxruntime>=1.20,<2",
     "uvicorn>=0.34,<1",
+    "tokenizers>=0.21,<1",
 ]
 
 [project.optional-dependencies]
 train = ["scikit-learn>=1.6,<2", "skl2onnx>=1.18,<2"]
 test = ["pytest>=8,<10", "httpx>=0.28,<1"]
+aws = ["boto3>=1.35,<2"]
+bot = ["discord.py>=2.5,<3", "httpx>=0.28,<1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

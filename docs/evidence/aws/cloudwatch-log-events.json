@@ -1,0 +1,137 @@
+{
+  "captured_at": "2026-12-18T04:23:00.298994+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "data": [
+    {
+      "stream": "api/api/d28eb54f779d4c49a7d5727ca055b528",
+      "events": [
+        {
+          "timestamp": 1797542419054,
+          "message": "\u001b[0;93m2026-12-17 21:20:19.054616442 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier\u001b[m",
+          "ingestionTime": 1797542422612
+        },
+        {
+          "timestamp": 1797542419172,
+          "message": "INFO:     Started server process [1]",
+          "ingestionTime": 1797542422612
+        },
+        {
+          "timestamp": 1797542419172,
+          "message": "INFO:     Waiting for application startup.",
+          "ingestionTime": 1797542422612
+        },
+        {
+          "timestamp": 1797542421988,
+          "message": "INFO:     ONNX ready model=unitary/toxic-bert sha256=a092927576be0a4884f791415fd375a702c09f1f10411295c56728404a5ff3e2",
+          "ingestionTime": 1797542422612
+        },
+        {
+          "timestamp": 1797542421989,
+          "message": "INFO:     Application startup complete.",
+          "ingestionTime": 1797542422612
+        },
+        {
+          "timestamp": 1797542421989,
+          "message": "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)",
+          "ingestionTime": 1797542422612
+        },
+        {
+          "timestamp": 1797542429083,
+          "message": "INFO:     10.42.1.187:36776 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542432588
+        },
+        {
+          "timestamp": 1797542443965,
+          "message": "INFO:     10.42.1.187:8038 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542447587
+        },
+        {
+          "timestamp": 1797542458968,
+          "message": "INFO:     10.42.1.187:6834 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542462590
+        },
+        {
+          "timestamp": 1797542473985,
+          "message": "INFO:     10.42.1.187:64530 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542477586
+        },
+        {
+          "timestamp": 1797542488992,
+          "message": "INFO:     10.42.1.187:34930 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542492591
+        },
+        {
+          "timestamp": 1797542493304,
+          "message": "INFO:     10.42.2.241:20728 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542497563
+        },
+        {
+          "timestamp": 1797542504001,
+          "message": "INFO:     10.42.1.187:27702 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542507583
+        },
+        {
+          "timestamp": 1797542508134,
+          "message": "INFO:     10.42.2.241:62682 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542512611
+        },
+        {
+          "timestamp": 1797542519013,
+          "message": "INFO:     10.42.1.187:8540 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542522585
+        },
+        {
+          "timestamp": 1797542523150,
+          "message": "INFO:     10.42.2.241:23182 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542527560
+        },
+        {
+          "timestamp": 1797542534029,
+          "message": "INFO:     10.42.1.187:6932 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542537581
+        },
+        {
+          "timestamp": 1797542538165,
+          "message": "INFO:     10.42.2.241:2200 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542542562
+        },
+        {
+          "timestamp": 1797542549044,
+          "message": "INFO:     10.42.1.187:18142 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542552581
+        },
+        {
+          "timestamp": 1797542549162,
+          "message": "INFO:     10.42.1.187:18146 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542552581
+        },
+        {
+          "timestamp": 1797542549229,
+          "message": "INFO:     10.42.1.187:18154 - \"POST /predict HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542552581
+        },
+        {
+          "timestamp": 1797542549241,
+          "message": "INFO:     10.42.1.187:18146 - \"POST /predict HTTP/1.1\" 422 Unprocessable Entity",
+          "ingestionTime": 1797542552581
+        },
+        {
+          "timestamp": 1797542553172,
+          "message": "INFO:     10.42.2.241:54262 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542557562
+        },
+        {
+          "timestamp": 1797542564060,
+          "message": "INFO:     10.42.1.187:41198 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542567582
+        },
+        {
+          "timestamp": 1797542568175,
+          "message": "INFO:     10.42.2.241:36218 - \"GET /health HTTP/1.1\" 200 OK",
+          "ingestionTime": 1797542572560
+        }
+      ]
+    }
+  ]
+}

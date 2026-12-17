@@ -1,0 +1,14 @@
+{
+  "base_model": "unitary/toxic-bert",
+  "conversion_repository": "Xenova/toxic-bert",
+  "revision": "65cbc2607cb7fad64f98d1e8a5a3d1f8577895fd",
+  "precision": "FP32",
+  "base_model_license": "Apache-2.0",
+  "downloaded_at_utc": "2026-12-17T21:02:24.181210+00:00",
+  "sha256": {
+    "model.onnx": "a092927576be0a4884f791415fd375a702c09f1f10411295c56728404a5ff3e2",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "config.json": "e2c6937717530ce48ea753182c5558c8b285a0e1dd7824759d63a81adce28447"
+  },
+  "note": "Pre-exported ONNX artifact by Xenova; this project does not claim to have trained or exported these weights."
+}

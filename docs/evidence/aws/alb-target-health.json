@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-12-18T04:22:47.612071+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "TargetHealthDescriptions": [
+      {
+        "Target": {
+          "Id": "10.42.1.233",
+          "Port": 8000,
+          "AvailabilityZone": "us-east-1a"
+        },
+        "HealthCheckPort": "8000",
+        "TargetHealth": {
+          "State": "healthy"
+        },
+        "AdministrativeOverride": {
+          "State": "no_override",
+          "Reason": "AdministrativeOverride.NoOverride",
+          "Description": "No override is currently active on target"
+        }
+      }
+    ],
+    "ResponseMetadata": {
+      "RequestId": "b64fb364-ee93-49b0-b251-0e47f0e8de35",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "b64fb364-ee93-49b0-b251-0e47f0e8de35",
+        "content-type": "text/xml",
+        "content-length": "917",
+        "date": "Thu, 17 Dec 2026 21:22:47 GMT"
+      },
+      "RetryAttempts": 0
+    }
+  }
+}

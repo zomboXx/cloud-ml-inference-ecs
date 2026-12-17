@@ -1,0 +1,42 @@
+{
+  "captured_at": "2026-12-18T04:22:44.969429+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "CommandId": "4e2d8ce1-8ea6-44ba-89d4-f75ad64d1d00",
+    "InstanceId": "i-0ed4eb67eca63768c",
+    "Comment": "",
+    "DocumentName": "AWS-RunShellScript",
+    "DocumentVersion": "$DEFAULT",
+    "PluginName": "aws:runShellScript",
+    "ResponseCode": 0,
+    "ExecutionStartDateTime": "2026-12-17T21:22:29.141Z",
+    "ExecutionElapsedTime": "PT0.104S",
+    "ExecutionEndDateTime": "2026-12-17T21:22:29.141Z",
+    "Status": "Success",
+    "StatusDetails": "Success",
+    "StandardOutputContent": "Account=905418371575 Region=us-east-1 UTC=2026-12-17T21:22:29Z\n{\"status\":\"ready\",\"model\":\"unitary/toxic-bert\",\"revision\":\"65cbc2607cb7fad64f98d1e8a5a3d1f8577895fd\",\"model_sha256\":\"a092927576be0a4884f791415fd375a702c09f1f10411295c56728404a5ff3e2\",\"provider\":\"CPUExecutionProvider\",\"max_tokens\":128}{\"model\":\"unitary/toxic-bert\",\"revision\":\"65cbc2607cb7fad64f98d1e8a5a3d1f8577895fd\",\"model_sha256\":\"a092927576be0a4884f791415fd375a702c09f1f10411295c56728404a5ff3e2\",\"model_ms\":55.0087820000158,\"processing_ms\":55.46648499998241,\"predictions\":[{\"scores\":{\"toxic\":0.0005180999869480729,\"severe_toxic\":0.00014458762598223984,\"obscene\":0.000200231748749502,\"threat\":0.00014384738460648805,\"insult\":0.00018051426741294563,\"identity_hate\":0.0001480647479183972},\"truncated\":false},{\"scores\":{\"toxic\":0.991591215133667,\"severe_toxic\":0.06654717773199081,\"obscene\":0.8571499586105347,\"threat\":0.0014510902110487223,\"insult\":0.9654963612556458,\"identity_hate\":0.015294335782527924},\"truncated\":false}]}\ninvalid_http_status=422\n{\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"texts\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",\"min_length\":1,\"actual_length\":0}}]}",
+    "StandardOutputUrl": "",
+    "StandardErrorContent": "",
+    "StandardErrorUrl": "",
+    "CloudWatchOutputConfig": {
+      "CloudWatchLogGroupName": "",
+      "CloudWatchOutputEnabled": false
+    },
+    "ResponseMetadata": {
+      "RequestId": "6da5593f-97f4-456f-994d-0e1790f44a52",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "server": "Server",
+        "date": "Thu, 17 Dec 2026 21:22:44 GMT",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "1893",
+        "connection": "keep-alive",
+        "x-amzn-requestid": "6da5593f-97f4-456f-994d-0e1790f44a52",
+        "cache-control": "no-store"
+      },
+      "RetryAttempts": 0
+    }
+  }
+}

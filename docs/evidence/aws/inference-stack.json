@@ -1,0 +1,97 @@
+{
+  "captured_at": "2026-12-18T04:21:32.938065+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "StackId": "arn:aws:cloudformation:us-east-1:905418371575:stack/ml-inference-api/389545e0-fa5f-11f1-8e3c-12fff4ca86d1",
+    "StackName": "ml-inference-api",
+    "Description": "English toxicity API on ECS Fargate and internal ALB",
+    "Parameters": [
+      {
+        "ParameterKey": "Subnet1",
+        "ParameterValue": "subnet-0bbec5a5150c131ef"
+      },
+      {
+        "ParameterKey": "Project",
+        "ParameterValue": "cloud-ml-inference-ecs"
+      },
+      {
+        "ParameterKey": "Subnet2",
+        "ParameterValue": "subnet-0d3129822039eb40a"
+      },
+      {
+        "ParameterKey": "ClientSecurityGroup",
+        "ParameterValue": "sg-062a164bf44412d2a"
+      },
+      {
+        "ParameterKey": "Owner",
+        "ParameterValue": "24110296"
+      },
+      {
+        "ParameterKey": "LabRoleArn",
+        "ParameterValue": "arn:aws:iam::905418371575:role/LabRole"
+      },
+      {
+        "ParameterKey": "VpcId",
+        "ParameterValue": "vpc-08cf28bf1440a4d61"
+      },
+      {
+        "ParameterKey": "ClusterName",
+        "ParameterValue": "cloud-ml-inference-ecs"
+      },
+      {
+        "ParameterKey": "ImageUri",
+        "ParameterValue": "905418371575.dkr.ecr.us-east-1.amazonaws.com/cloud-ml-inference-ecs:week2-20261217211143"
+      }
+    ],
+    "CreationTime": "2026-12-17 21:17:10.403000+00:00",
+    "RollbackConfiguration": {},
+    "StackStatus": "CREATE_COMPLETE",
+    "DisableRollback": false,
+    "DeploymentConfig": {
+      "Mode": "STANDARD",
+      "DisableRollback": false
+    },
+    "NotificationARNs": [],
+    "Outputs": [
+      {
+        "OutputKey": "TargetGroupArn",
+        "OutputValue": "arn:aws:elasticloadbalancing:us-east-1:905418371575:targetgroup/ml-inf-Targe-C5MFISS0AGPB/568dd43cea65fa67"
+      },
+      {
+        "OutputKey": "ApiUrl",
+        "OutputValue": "http://internal-ml-inf-LoadB-964N4HaFi3b9-1318798618.us-east-1.elb.amazonaws.com"
+      },
+      {
+        "OutputKey": "ServiceName",
+        "OutputValue": "cloud-ml-inference-ecs-api"
+      },
+      {
+        "OutputKey": "LoadBalancerArn",
+        "OutputValue": "arn:aws:elasticloadbalancing:us-east-1:905418371575:loadbalancer/app/ml-inf-LoadB-964N4HaFi3b9/09ae85b8fc7fbf0e"
+      }
+    ],
+    "RoleARN": "arn:aws:iam::905418371575:role/LabRole",
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "cloud-ml-inference-ecs"
+      },
+      {
+        "Key": "Owner",
+        "Value": "24110296"
+      }
+    ],
+    "EnableTerminationProtection": false,
+    "DriftInformation": {
+      "StackDriftStatus": "NOT_CHECKED"
+    },
+    "LastOperations": [
+      {
+        "OperationType": "CREATE_STACK",
+        "OperationId": "389a00d0-fa5f-11f1-8e3c-12fff4ca86d1"
+      }
+    ]
+  }
+}

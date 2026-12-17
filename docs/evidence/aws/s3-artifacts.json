@@ -1,0 +1,63 @@
+{
+  "captured_at": "2026-12-18T04:11:43.753098+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": [
+    {
+      "Key": "build/source.tar.gz",
+      "LastModified": "2026-12-17 21:10:24+00:00",
+      "ETag": "\"be72d0378d9c268a3961e7027db1c182-49\"",
+      "ChecksumAlgorithm": [
+        "CRC32"
+      ],
+      "ChecksumType": "COMPOSITE",
+      "Size": 408570300,
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "models/toxic-bert/config.json",
+      "LastModified": "2026-12-17 21:11:43+00:00",
+      "ETag": "\"34fd48cb15184f3760d90451583bbde8\"",
+      "ChecksumAlgorithm": [
+        "CRC32"
+      ],
+      "ChecksumType": "FULL_OBJECT",
+      "Size": 986,
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "models/toxic-bert/manifest.json",
+      "LastModified": "2026-12-17 21:11:43+00:00",
+      "ETag": "\"221d2edbc08cffc897111278d11680f1\"",
+      "ChecksumAlgorithm": [
+        "CRC32"
+      ],
+      "ChecksumType": "FULL_OBJECT",
+      "Size": 684,
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "models/toxic-bert/model.onnx",
+      "LastModified": "2026-12-17 21:11:02+00:00",
+      "ETag": "\"507e3a2c880693a565afa7c6660f7954-53\"",
+      "ChecksumAlgorithm": [
+        "CRC32"
+      ],
+      "ChecksumType": "COMPOSITE",
+      "Size": 438214184,
+      "StorageClass": "STANDARD"
+    },
+    {
+      "Key": "models/toxic-bert/tokenizer.json",
+      "LastModified": "2026-12-17 21:11:41+00:00",
+      "ETag": "\"653b717dc3bce8f7eaf587008bf1f150\"",
+      "ChecksumAlgorithm": [
+        "CRC32"
+      ],
+      "ChecksumType": "FULL_OBJECT",
+      "Size": 711396,
+      "StorageClass": "STANDARD"
+    }
+  ]
+}

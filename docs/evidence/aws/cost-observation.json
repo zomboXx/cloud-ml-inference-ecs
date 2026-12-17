@@ -1,0 +1,65 @@
+{
+  "captured_at": "2026-12-18T04:23:00.298994+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "data": {
+    "GroupDefinitions": [
+      {
+        "Type": "DIMENSION",
+        "Key": "SERVICE"
+      }
+    ],
+    "ResultsByTime": [
+      {
+        "TimePeriod": {
+          "Start": "2026-12-16",
+          "End": "2026-12-17"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "AmazonCloudWatch"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          }
+        ],
+        "Estimated": true
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-12-17",
+          "End": "2026-12-18"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": true
+      }
+    ],
+    "DimensionValueAttributes": [],
+    "ResponseMetadata": {
+      "RequestId": "e548469e-fdfe-4e68-8c11-acc0cc1479ff",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "date": "Thu, 17 Dec 2026 21:23:01 GMT",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "429",
+        "connection": "keep-alive",
+        "x-amzn-requestid": "e548469e-fdfe-4e68-8c11-acc0cc1479ff",
+        "cache-control": "no-cache"
+      },
+      "RetryAttempts": 0
+    }
+  },
+  "note": "Initial 0/50 USD is user-confirmed, not a post-deployment billing result. Billing data can lag; an empty/zero response does not prove zero cost."
+}

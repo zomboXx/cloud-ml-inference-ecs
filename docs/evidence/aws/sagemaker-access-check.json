@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-12-18T04:22:50.372274+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "Endpoints": [],
+    "ResponseMetadata": {
+      "RequestId": "f9cdaac7-efbd-46a9-a30a-6032d7311baf",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "f9cdaac7-efbd-46a9-a30a-6032d7311baf",
+        "strict-transport-security": "max-age=47304000; includeSubDomains",
+        "x-frame-options": "DENY",
+        "content-security-policy": "frame-ancestors 'none'",
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "16",
+        "date": "Thu, 17 Dec 2026 21:22:49 GMT"
+      },
+      "RetryAttempts": 0
+    }
+  }
+}
