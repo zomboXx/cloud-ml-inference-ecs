@@ -26,4 +26,4 @@
 
 ## AI Declaration
 
-Codex hỗ trợ nghiên cứu, code/tests/templates, GitHub, thực thi kiểm tra trên phiên lab do người học mở, thu minh chứng và soạn báo cáo. Người học xác nhận solo, mở lab và nhập credentials cục bộ. Việc tự kiểm chứng/hiểu và thời gian thực tế của sinh viên cần xác nhận riêng. Prototype chữ số ngày 15/12 được giữ trong lịch sử commit b3da7ab; các số liệu chữ số không áp dụng cho toxicity.
+Codex hỗ trợ nghiên cứu, code/tests/templates, GitHub, thực thi kiểm tra trên phiên lab do người học mở, thu minh chứng và soạn báo cáo. Người học xác nhận solo, mở lab và nhập credentials cục bộ. Việc tự kiểm chứng/hiểu và thời gian thực tế của sinh viên cần xác nhận riêng. Prototype chữ số ngày 15/12 được giữ trong lịch sử commit 41c16bb; các số liệu chữ số không áp dụng cho toxicity.

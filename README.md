@@ -36,7 +36,7 @@ $mlRequest = '{"texts":["Thank you for your help.","You are a stupid idiot."]}'
 Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'application/json' -Body $mlRequest | ConvertTo-Json -Depth 6
 ```
 
-Swagger: <http://127.0.0.1:8000/docs>. Kết quả 17 tests là kiểm tra chức năng, không phải đánh giá accuracy/F1 đại diện. Prototype chữ số trước đó được giữ trong lịch sử commit `b3da7ab`; không dùng số liệu chữ số cho model toxicity.
+Swagger: <http://127.0.0.1:8000/docs>. Kết quả 17 tests là kiểm tra chức năng, không phải đánh giá accuracy/F1 đại diện. Prototype chữ số trước đó được giữ trong lịch sử commit `41c16bb`; không dùng số liệu chữ số cho model toxicity.
 
 ## Container
 
