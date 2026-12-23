@@ -38,6 +38,10 @@ Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'appli
 
 Swagger: <http://127.0.0.1:8000/docs>. Kết quả 17 tests là kiểm tra chức năng, không phải đánh giá accuracy/F1 đại diện. Prototype chữ số trước đó được giữ trong lịch sử commit `41c16bb`; không dùng số liệu chữ số cho model toxicity.
 
+## Discord gateway
+
+Gateway Discord được bổ sung tại [hướng dẫn gateway](docs/discord-gateway.md): cấu hình server/channel, chạy chế độ observe và kiểm thử local với API. Chưa có minh chứng tích hợp Discord trên AWS cho phần này.
+
 ## Container
 
 Sau khi tải model, với Docker Linux Engine đang hoạt động:

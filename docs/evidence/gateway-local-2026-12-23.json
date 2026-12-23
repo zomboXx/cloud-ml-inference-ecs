@@ -1,0 +1,25 @@
+{
+  "recorded_at_utc": "2026-12-23 03:48:21 UTC",
+  "kind": "transcribed_actual_local_test_output",
+  "command": ".venv/Scripts/python.exe -m pytest -q",
+  "result": {
+    "passed": 45,
+    "failed": 0,
+    "duration_seconds": 5.25,
+    "warnings": 1
+  },
+  "warning": "discord.py imports audioop, which is deprecated in Python 3.12; project requires Python 3.12.",
+  "coverage": [
+    "Existing API and policy/cache checks",
+    "Gateway filtering, spam and cache behavior",
+    "Timeouts, invalid API responses and pinned model identity",
+    "Concurrency limit and bounded wait",
+    "Discord message adapter in observe mode",
+    "Gateway calls FastAPI with real ONNX model via an in-process ASGI transport"
+  ],
+  "limitations": [
+    "No live Discord session was used",
+    "No AWS resources were deployed for these gateway checks",
+    "Not a load benchmark or model-quality evaluation"
+  ]
+}
