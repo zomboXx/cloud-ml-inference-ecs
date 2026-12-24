@@ -1,0 +1,11 @@
+{
+  "captured_at": "2026-12-24T11:30:46.182010+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "project_ecr_repository_remaining": 0,
+    "managed_scaling_alarms_remaining": 0,
+    "active_project_stacks": 0
+  }
+}

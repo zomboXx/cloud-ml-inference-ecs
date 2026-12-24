@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from botocore.exceptions import ClientError
 
 from app.discord_bot import load_config
+from infra.monitoring import dashboard
 from scripts.aws_lab import Lab, OWNER, PROJECT, ROOT
 
 STATE = ROOT / "evidence-private" / "week3-state.json"
@@ -18,6 +19,7 @@ EVIDENCE = ROOT.parents[1] / "05_Minh_chung_AWS" / "Tuan_03" / "aws"
 PARAMETER = f"/{PROJECT}/discord-gateway"
 LOG_GROUP = f"/ecs/{PROJECT}-gateway"
 TAGS = {"Project": PROJECT, "Owner": OWNER}
+DASHBOARD = f"{PROJECT}-{OWNER}-week3"
 
 
 def assert_owned(tags):
@@ -138,6 +140,27 @@ class Week3Lab(Lab):
             self.record("api-cloudwatch-events", logs.get_log_events(
                 logGroupName=f"/ecs/{PROJECT}", logStreamName=streams[0]["logStreamName"], startFromHead=True))
 
+    def monitoring(self):
+        cloudwatch = self.session.client("cloudwatch")
+        existing = cloudwatch.list_dashboards(DashboardNamePrefix=DASHBOARD)["DashboardEntries"]
+        if any(item["DashboardName"] == DASHBOARD for item in existing) and self.state.get("dashboard") != DASHBOARD:
+            raise ValueError("Dashboard already exists outside the current deployment state")
+        body = dashboard(self.region, self.state["foundation"]["Cluster"], PROJECT + "-api",
+                         self.state["inference"]["LoadBalancerArn"], LOG_GROUP)
+        result = cloudwatch.put_dashboard(DashboardName=DASHBOARD, DashboardBody=json.dumps(body))
+        self.state["dashboard"] = DASHBOARD
+        self.persist()
+        self.record("dashboard", {"name": DASHBOARD, "definition": body, "response": result})
+        if result.get("DashboardValidationMessages"):
+            raise RuntimeError("Dashboard returned validation messages; inspect the recorded response")
+        policies = self.session.client("application-autoscaling").describe_scaling_policies(
+            ServiceNamespace="ecs", ResourceId="service/" + self.state["foundation"]["Cluster"] + "/" + PROJECT + "-api",
+            ScalableDimension="ecs:service:DesiredCount")["ScalingPolicies"]
+        self.record("scaling-policies", policies)
+        alarms = [alarm["AlarmName"] for policy in policies for alarm in policy.get("Alarms", [])]
+        if alarms:
+            self.record("scaling-cloudwatch-alarms", cloudwatch.describe_alarms(AlarmNames=alarms))
+
     def cleanup(self):
         # Remove billable compute/network resources before optional secret/log cleanup.
         for name, key in (("ml-inference-api", "inference"), ("ml-inference-foundation", "foundation")):
@@ -159,6 +182,10 @@ class Week3Lab(Lab):
                 self.state[key] = outputs
         self.persist()
         super().cleanup()
+        if self.state.get("dashboard"):
+            if self.state["dashboard"] != DASHBOARD:
+                raise ValueError("Unexpected dashboard name; refusing deletion")
+            self.session.client("cloudwatch").delete_dashboards(DashboardNames=[DASHBOARD])
         ssm = self.session.client("ssm")
         parameters = ssm.describe_parameters(ParameterFilters=[
             {"Key": "Name", "Option": "Equals", "Values": [PARAMETER]}])["Parameters"]
@@ -183,7 +210,9 @@ class Week3Lab(Lab):
                         "gateway_parameters_remaining": len(ssm.describe_parameters(ParameterFilters=[
                             {"Key": "Name", "Option": "Equals", "Values": [PARAMETER]}])["Parameters"]),
                         "gateway_log_groups_remaining": sum(group["logGroupName"] == LOG_GROUP for group in
-                            logs.describe_log_groups(logGroupNamePrefix=LOG_GROUP)["logGroups"])}
+                            logs.describe_log_groups(logGroupNamePrefix=LOG_GROUP)["logGroups"]),
+                        "dashboards_remaining": sum(item["DashboardName"] == DASHBOARD for item in
+                            self.session.client("cloudwatch").list_dashboards(DashboardNamePrefix=DASHBOARD)["DashboardEntries"])}
         self.record("cleanup-verification", verification)
         if any(verification.values()):
             raise RuntimeError("Project resources remain; inspect cleanup verification")
@@ -192,7 +221,7 @@ class Week3Lab(Lab):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Week 3 gateway deployment; no new IAM roles")
     parser.add_argument("action", choices=["foundation", "start-builder", "build", "deploy", "test", "snapshot",
-                                          "build-gateway", "start-gateway", "stop-gateway", "collect", "cleanup"])
+                                          "build-gateway", "start-gateway", "stop-gateway", "collect", "monitoring", "cleanup"])
     action = parser.parse_args().action
     lab = Week3Lab()
     getattr(lab, action.replace("-", "_"))()

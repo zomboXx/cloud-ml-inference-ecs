@@ -33,6 +33,7 @@ Dừng gateway local trước khi khởi động gateway AWS để chỉ có m�
 
 ```powershell
 uv run --no-sync python scripts/aws_week3.py start-gateway
+uv run --no-sync python scripts/aws_week3.py monitoring
 uv run --no-sync python scripts/aws_week3.py collect
 ```
 
@@ -47,4 +48,10 @@ uv run --no-sync python scripts/aws_week3.py collect
 uv run --no-sync python scripts/aws_week3.py cleanup
 ```
 
-Cleanup giữ kiểm tra account và tags trước khi xóa tài nguyên của dự án, dọn compute/network trước secret/log phụ trợ, rồi kiểm tra EC2/VPC/EBS và parameter/log group gateway còn lại. Lưu và đối chiếu log trước cleanup vì các log group của phiên được xóa. Chưa coi các bước này đã chạy trên AWS chỉ từ việc script và unit tests tồn tại.
+Cleanup giữ kiểm tra account và tags trước khi xóa tài nguyên của dự án, dọn compute/network trước secret/log phụ trợ, rồi kiểm tra EC2/VPC/EBS, parameter/log group gateway và dashboard còn lại. Dashboard có tên chứa Project và Owner; chỉ xóa dashboard được ghi trong state của phiên. Lưu và đối chiếu log trước cleanup vì các log group của phiên được xóa.
+
+## Giám sát và kết quả kiểm chứng
+
+`monitoring` tạo dashboard từ `infra/monitoring.py`: CPU/memory của ECS service, RequestCount và TargetResponseTime của ALB, cùng log quyết định của gateway. Script cũng thu cấu hình target tracking và hai alarm CloudWatch do Application Auto Scaling quản lý. Dashboard không hỗ trợ gắn tag qua PutDashboard; quyền quản lý được giới hạn bằng tên duy nhất của dự án/sinh viên và state cục bộ.
+
+Ngày 24/12/2026, API qua ALB trả health ready, scores cho hai câu mẫu và HTTP 422 với batch rỗng. Bốn tin Discord thật được đối chiếu theo message ID với CloudWatch: hai quyết định từ API, một từ cache và một từ quy tắc spam lặp. Log API ghi nhận hai request `/predict` tương ứng. Parameter Store và kiểm tra trên EC2 xác nhận token được cấp bằng SecureString. Đây là kiểm chứng chức năng, chưa chứng minh chất lượng model trên dữ liệu đại diện hoặc khả năng scale-out/in khi tải cao.

@@ -1,0 +1,131 @@
+{
+  "captured_at": "2026-12-24T11:17:29.900284+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": [
+    {
+      "serviceArn": "arn:aws:ecs:us-east-1:905418371575:service/cloud-ml-inference-ecs/cloud-ml-inference-ecs-api",
+      "serviceName": "cloud-ml-inference-ecs-api",
+      "clusterArn": "arn:aws:ecs:us-east-1:905418371575:cluster/cloud-ml-inference-ecs",
+      "loadBalancers": [
+        {
+          "targetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:905418371575:targetgroup/ml-inf-Targe-ZSOIHAAL1G23/893f0b3ed48ef318",
+          "containerName": "api",
+          "containerPort": 8000
+        }
+      ],
+      "serviceRegistries": [],
+      "status": "ACTIVE",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0,
+      "launchType": "FARGATE",
+      "platformVersion": "LATEST",
+      "platformFamily": "Linux",
+      "taskDefinition": "arn:aws:ecs:us-east-1:905418371575:task-definition/cloud-ml-inference-ecs:2",
+      "deploymentConfiguration": {
+        "deploymentCircuitBreaker": {
+          "enable": true,
+          "rollback": true,
+          "resetOnHealthyTask": true,
+          "thresholdConfiguration": {
+            "type": "BOUNDED_PERCENT",
+            "value": 50
+          }
+        },
+        "maximumPercent": 100,
+        "minimumHealthyPercent": 0,
+        "strategy": "ROLLING",
+        "bakeTimeInMinutes": 0
+      },
+      "deployments": [
+        {
+          "id": "ecs-svc/6754870276134404055",
+          "status": "PRIMARY",
+          "taskDefinition": "arn:aws:ecs:us-east-1:905418371575:task-definition/cloud-ml-inference-ecs:2",
+          "desiredCount": 1,
+          "pendingCount": 0,
+          "runningCount": 1,
+          "failedTasks": 0,
+          "createdAt": "2026-12-24 11:08:32.639000+07:00",
+          "updatedAt": "2026-12-24 11:10:26.512000+07:00",
+          "launchType": "FARGATE",
+          "platformVersion": "1.4.0",
+          "platformFamily": "Linux",
+          "networkConfiguration": {
+            "awsvpcConfiguration": {
+              "subnets": [
+                "subnet-0436473e6ef0e7a8f",
+                "subnet-071178743351fa3fd"
+              ],
+              "securityGroups": [
+                "sg-0d1f56fa83c206ea0"
+              ],
+              "assignPublicIp": "ENABLED"
+            }
+          },
+          "rolloutState": "COMPLETED",
+          "rolloutStateReason": "ECS deployment ecs-svc/6754870276134404055 completed."
+        }
+      ],
+      "roleArn": "arn:aws:iam::905418371575:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+      "events": [
+        {
+          "id": "c6667874-4f90-4e8b-a212-9a0f7b6b0f7a",
+          "createdAt": "2026-12-24 11:09:39.578000+07:00",
+          "message": "(service cloud-ml-inference-ecs-api) has reached a steady state."
+        },
+        {
+          "id": "f85a56bb-457f-40e7-b5e1-acf161fa3fb6",
+          "createdAt": "2026-12-24 11:09:39.577000+07:00",
+          "message": "(service cloud-ml-inference-ecs-api) (deployment ecs-svc/6754870276134404055) deployment completed."
+        },
+        {
+          "id": "7f91a407-20c8-4727-8ab0-8501627d9ec3",
+          "createdAt": "2026-12-24 11:09:28.979000+07:00",
+          "message": "(service cloud-ml-inference-ecs-api) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:905418371575:targetgroup/ml-inf-Targe-ZSOIHAAL1G23/893f0b3ed48ef318)"
+        },
+        {
+          "id": "36d4aea7-a9b6-40fe-a0ce-ef21bbb13ec9",
+          "createdAt": "2026-12-24 11:08:45.521000+07:00",
+          "message": "(service cloud-ml-inference-ecs-api) has started 1 tasks: (task 2d0effc5f6c44fa79b26b8774192cc77)."
+        }
+      ],
+      "createdAt": "2026-12-24 11:08:32.639000+07:00",
+      "currentServiceRevisions": [
+        {
+          "arn": "arn:aws:ecs:us-east-1:905418371575:service-revision/cloud-ml-inference-ecs/cloud-ml-inference-ecs-api/6754870276134404055",
+          "requestedTaskCount": 1,
+          "runningTaskCount": 1,
+          "pendingTaskCount": 0
+        }
+      ],
+      "placementConstraints": [],
+      "placementStrategy": [],
+      "networkConfiguration": {
+        "awsvpcConfiguration": {
+          "subnets": [
+            "subnet-0436473e6ef0e7a8f",
+            "subnet-071178743351fa3fd"
+          ],
+          "securityGroups": [
+            "sg-0d1f56fa83c206ea0"
+          ],
+          "assignPublicIp": "ENABLED"
+        }
+      },
+      "healthCheckGracePeriodSeconds": 120,
+      "schedulingStrategy": "REPLICA",
+      "deploymentController": {
+        "type": "ECS"
+      },
+      "createdBy": "arn:aws:iam::905418371575:role/LabRole",
+      "enableECSManagedTags": false,
+      "propagateTags": "SERVICE",
+      "enableExecuteCommand": false,
+      "availabilityZoneRebalancing": "DISABLED",
+      "resourceManagementType": "CUSTOMER"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "captured_at": "2026-12-24T11:17:34.201263+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "events": [
+      {
+        "timestamp": 1798085705781,
+        "message": "2026-12-24 04:15:05,781 PyNaCl is not installed, voice will NOT be supported",
+        "ingestionTime": 1798085709693
+      },
+      {
+        "timestamp": 1798085705781,
+        "message": "2026-12-24 04:15:05,781 davey is not installed, voice will NOT be supported",
+        "ingestionTime": 1798085709693
+      },
+      {
+        "timestamp": 1798085708452,
+        "message": "2026-12-24 04:15:08,451 {\"event\": \"gateway_ready\", \"mode\": \"observe\", \"allowed_guilds\": 1, \"toxicity_channels\": 1}",
+        "ingestionTime": 1798085709693
+      },
+      {
+        "timestamp": 1798085805300,
+        "message": "2026-12-24 04:16:45,300 {\"event\":\"moderation_decision\",\"mode\":\"observe\",\"message_id\":1585511525911629916,\"guild_id\":1437087985605546026,\"channel_id\":1585472356879695995,\"status\":\"unflagged\",\"reason\":\"below_threshold\",\"source\":\"api\",\"cache_hit\":false,\"truncated\":false,\"processing_ms\":55.586}",
+        "ingestionTime": 1798085809706
+      },
+      {
+        "timestamp": 1798085812045,
+        "message": "2026-12-24 04:16:52,044 {\"event\":\"moderation_decision\",\"mode\":\"observe\",\"message_id\":1585511554349277227,\"guild_id\":1437087985605546026,\"channel_id\":1585472356879695995,\"status\":\"flagged\",\"reason\":\"toxicity\",\"source\":\"api\",\"cache_hit\":false,\"truncated\":false,\"processing_ms\":61.853}",
+        "ingestionTime": 1798085814680
+      },
+      {
+        "timestamp": 1798085823999,
+        "message": "2026-12-24 04:17:03,998 {\"event\":\"moderation_decision\",\"mode\":\"observe\",\"message_id\":1585511604752093316,\"guild_id\":1437087985605546026,\"channel_id\":1585472356879695995,\"status\":\"unflagged\",\"reason\":\"below_threshold\",\"source\":\"cache\",\"cache_hit\":true,\"truncated\":false,\"processing_ms\":0.041}",
+        "ingestionTime": 1798085824704
+      },
+      {
+        "timestamp": 1798085824979,
+        "message": "2026-12-24 04:17:04,978 {\"event\":\"moderation_decision\",\"mode\":\"observe\",\"message_id\":1585511608879423589,\"guild_id\":1437087985605546026,\"channel_id\":1585472356879695995,\"status\":\"flagged\",\"reason\":\"spam_duplicate\",\"source\":\"policy\",\"cache_hit\":false,\"truncated\":false,\"processing_ms\":0.025}",
+        "ingestionTime": 1798085829679
+      }
+    ],
+    "nextForwardToken": "f/40098653827946408652216953056652699361303141110829481984/s",
+    "nextBackwardToken": "b/40098651169742182477763735686823791446502561225639919616/s",
+    "ResponseMetadata": {
+      "RequestId": "abe8d513-a80e-49b5-a880-60ccfd92ba06",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "abe8d513-a80e-49b5-a880-60ccfd92ba06",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "2716",
+        "date": "Thu, 24 Dec 2026 04:17:30 GMT"
+      },
+      "RetryAttempts": 0
+    }
+  }
+}

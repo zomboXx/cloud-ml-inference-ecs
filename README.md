@@ -36,11 +36,11 @@ $mlRequest = '{"texts":["Thank you for your help.","You are a stupid idiot."]}'
 Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'application/json' -Body $mlRequest | ConvertTo-Json -Depth 6
 ```
 
-Swagger: <http://127.0.0.1:8000/docs>. Kết quả 17 tests là kiểm tra chức năng, không phải đánh giá accuracy/F1 đại diện. Prototype chữ số trước đó được giữ trong lịch sử commit `41c16bb`; không dùng số liệu chữ số cho model toxicity.
+Swagger: <http://127.0.0.1:8000/docs>. Bộ kiểm thử bao gồm API, policy/cache, gateway và quy trình triển khai. Đây là kiểm tra chức năng, không phải đánh giá accuracy/F1 đại diện. Prototype chữ số trước đó được giữ trong lịch sử commit `41c16bb`; không dùng số liệu chữ số cho model toxicity.
 
 ## Discord gateway
 
-Gateway Discord được bổ sung tại [hướng dẫn gateway](docs/discord-gateway.md): cấu hình server/channel, chạy chế độ observe và kiểm thử local với API. Chưa có minh chứng tích hợp Discord trên AWS cho phần này.
+Gateway chạy chế độ observe. Ngày 24/12/2026 đã kiểm chứng bốn tin Discord thật qua EC2 gateway trong VPC → internal ALB → API Fargate: hai request suy luận, một cache hit và một quyết định spam lặp. Xem [minh chứng end-to-end](docs/evidence/week3/end-to-end-discord-aws.json), [hướng dẫn gateway](docs/discord-gateway.md) và [triển khai AWS tuần 3](docs/aws-week3.md). [Kiểm tra cleanup](docs/evidence/week3/cleanup-verification.json) ghi nhận tài nguyên của phiên đã được dọn.
 
 ## Container
 
@@ -85,4 +85,4 @@ Budget ban đầu 50 USD do sinh viên xác nhận; cần xem lại dashboard sa
 
 [Worklog tuần 1](docs/management/worklog_week1.csv) và [tuần 2](docs/management/worklog_week2.csv) giữ estimate tách biệt ngày/giờ thực. Người học chưa xác nhận thời gian chi tiết, nên chưa tự ghi đủ 8 giờ/tuần. Xem [quy trình và AI Declaration](docs/management/PROCESS.md).
 
-Codex hỗ trợ source/tests/templates, kiểm tra, minh chứng và tài liệu trong phiên do sinh viên cung cấp. Sinh viên cần tự chạy lại, hiểu và giải thích trước khi nộp/bảo vệ. Gateway Discord, benchmark tải và so sánh SageMaker là các đầu việc tiếp theo; không ghi là đã hoàn thành khi chưa có minh chứng.
+Codex hỗ trợ source/tests/templates, kiểm tra, minh chứng và tài liệu trong phiên do sinh viên cung cấp. Sinh viên cần tự chạy lại, hiểu và giải thích trước khi nộp/bảo vệ. Gateway đã được kiểm chứng trên AWS ở chế độ observe; benchmark tải, kiểm chứng scale-out/in và so sánh SageMaker là các đầu việc tiếp theo.

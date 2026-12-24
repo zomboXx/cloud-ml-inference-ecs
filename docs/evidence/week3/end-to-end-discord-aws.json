@@ -1,0 +1,120 @@
+{
+  "captured_at": "2026-12-24T11:22:26.141353+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "status": "passed",
+    "path": [
+      "Discord Gateway",
+      "EC2 gateway in VPC",
+      "internal ALB",
+      "ECS Fargate ONNX API"
+    ],
+    "gateway_mode": "observe",
+    "messages": [
+      {
+        "id": "1585511525911629916",
+        "channel_id": "1585472356879695995",
+        "timestamp": "2026-12-24T04:16:45.157000+00:00",
+        "content": "Thank you for your help."
+      },
+      {
+        "id": "1585511554349277227",
+        "channel_id": "1585472356879695995",
+        "timestamp": "2026-12-24T04:16:51.937000+00:00",
+        "content": "You are a stupid idiot."
+      },
+      {
+        "id": "1585511604752093316",
+        "channel_id": "1585472356879695995",
+        "timestamp": "2026-12-24T04:17:03.954000+00:00",
+        "content": "Thank you for your help."
+      },
+      {
+        "id": "1585511608879423589",
+        "channel_id": "1585472356879695995",
+        "timestamp": "2026-12-24T04:17:04.938000+00:00",
+        "content": "Thank you for your help."
+      }
+    ],
+    "gateway_decisions": [
+      {
+        "cloudwatch_timestamp": 1798085805300,
+        "event": "moderation_decision",
+        "mode": "observe",
+        "message_id": 1585511525911629916,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "status": "unflagged",
+        "reason": "below_threshold",
+        "source": "api",
+        "cache_hit": false,
+        "truncated": false,
+        "processing_ms": 55.586
+      },
+      {
+        "cloudwatch_timestamp": 1798085812045,
+        "event": "moderation_decision",
+        "mode": "observe",
+        "message_id": 1585511554349277227,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "status": "flagged",
+        "reason": "toxicity",
+        "source": "api",
+        "cache_hit": false,
+        "truncated": false,
+        "processing_ms": 61.853
+      },
+      {
+        "cloudwatch_timestamp": 1798085823999,
+        "event": "moderation_decision",
+        "mode": "observe",
+        "message_id": 1585511604752093316,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "status": "unflagged",
+        "reason": "below_threshold",
+        "source": "cache",
+        "cache_hit": true,
+        "truncated": false,
+        "processing_ms": 0.041
+      },
+      {
+        "cloudwatch_timestamp": 1798085824979,
+        "event": "moderation_decision",
+        "mode": "observe",
+        "message_id": 1585511608879423589,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "status": "flagged",
+        "reason": "spam_duplicate",
+        "source": "policy",
+        "cache_hit": false,
+        "truncated": false,
+        "processing_ms": 0.025
+      }
+    ],
+    "api_predict_events": [
+      {
+        "timestamp": 1798085805297,
+        "message": "INFO:     10.42.2.56:13246 - \"POST /predict HTTP/1.1\" 200 OK",
+        "ingestionTime": 1798085806558
+      },
+      {
+        "timestamp": 1798085812042,
+        "message": "INFO:     10.42.1.150:30426 - \"POST /predict HTTP/1.1\" 200 OK",
+        "ingestionTime": 1798085816582
+      }
+    ],
+    "summary": {
+      "messages": 4,
+      "expected_outcomes_matched": 4,
+      "api_predict_calls": 2,
+      "cache_hits": 1,
+      "spam_duplicates": 1
+    },
+    "note": "Functional live test; not a model-quality or load benchmark."
+  }
+}

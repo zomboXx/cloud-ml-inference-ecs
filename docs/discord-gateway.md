@@ -54,7 +54,7 @@ ALB tuần 2 là **internal**, nên gateway phải chạy trong cùng VPC hoặc
 
 Trình tự kiểm chứng là dựng lại hạ tầng từ IaC tuần 2, build/deploy API, chờ target healthy, chạy gateway trong VPC với URL ALB rồi gửi các tin thử từ Discord. Cần chuẩn bị cách cấp token cho tiến trình gateway trước khi triển khai; không chèn token vào source, image, CloudFormation hoặc lệnh SSM được lưu làm minh chứng. Kết thúc phiên phải lưu log/ảnh phù hợp và cleanup tài nguyên.
 
-Phần gateway mới được kiểm thử local, gồm HTTP tới model ONNX thật trong tiến trình. Chưa có minh chứng bot kết nối Discord thật, gateway chạy trên AWS hoặc log gateway được đưa vào CloudWatch. Các bước đó là tiêu chí hoàn tất tích hợp, chưa được tính là đã triển khai.
+Ngày 24/12/2026 đã kiểm chứng gateway với Discord thật ở cả local và AWS. Trên AWS, bốn tin nhắn đi qua gateway EC2 trong VPC và API sau internal ALB; log gateway được đưa vào CloudWatch. Kết quả theo thứ tự là `api`, `api`, `cache`, `policy` (spam lặp). Hai request `/predict` được đối chiếu với log API; nội dung bốn tin thử được đối chiếu theo message ID từ Discord. Đây là kiểm thử chức năng, chưa phải benchmark tải hoặc đánh giá chất lượng model.
 
 ## Kiểm thử
 
