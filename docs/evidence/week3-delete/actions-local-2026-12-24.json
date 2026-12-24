@@ -1,0 +1,26 @@
+{
+  "captured_at": "2026-12-24T18:02:57.523878+07:00",
+  "kind": "transcribed_actual_local_test_output",
+  "command": ".venv/Scripts/python.exe -m pytest -q",
+  "result": {
+    "passed": 78,
+    "failed": 0,
+    "warnings": 1,
+    "duration_seconds": 6.19
+  },
+  "coverage": [
+    "Default observe and explicit delete-channel allowlist",
+    "ONNX-backed local adapter test: keep, delete toxicity, keep cached message, delete duplicate spam",
+    "No deletion outside guild/channel scope, for review/truncated results or without Manage Messages",
+    "403/404/HTTP/network errors have explicit action outcomes",
+    "AWS gateway archive includes actions module; SecureString preserves action mode and channel scope"
+  ],
+  "discord_network_used": false,
+  "live_deletion_verified": false,
+  "aws_redeployed": false,
+  "current_local_configuration": {
+    "mode": "observe",
+    "delete_channels": []
+  },
+  "review_status": "Local changes prepared for student review; no new commit or push"
+}
