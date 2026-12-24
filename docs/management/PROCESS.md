@@ -19,7 +19,7 @@ Todo → In progress → Review/Done. Blocked là công việc có phụ thuộc
 
 Workload là estimate/khối lượng dự kiến trong backlog. Worklog là thời gian thực tế từng cá nhân, gồm ngày, việc, vai trò, giờ thực và minh chứng. Không đổi estimate thành giờ thực; không suy số giờ từ số commit hoặc thời gian agent chạy.
 
-Ảnh yêu cầu ghi mỗi sinh viên ít nhất 8 giờ/tuần. Hiện người học chưa xác nhận ngày/giờ chi tiết; các cột giờ thực để trống/chờ xác nhận, không khẳng định đã đủ yêu cầu. Người học đã xác nhận solo ngày 18/12/2026.
+Nhật ký cá nhân được lưu cùng bộ báo cáo ngoài repository. Tuần 3 ghi ngày, khung giờ và công việc theo xác nhận của sinh viên. Giờ cũ không xác định ở tuần 1–2 được giữ nguyên theo kết quả xét duyệt. Không tính thời gian agent tự chạy thành giờ cá nhân.
 
 ## Definition of Done
 
@@ -31,4 +31,4 @@ Workload là estimate/khối lượng dự kiến trong backlog. Worklog là th�
 
 ## AI Declaration
 
-Codex hỗ trợ nghiên cứu/phạm vi, sinh và sửa source/tests/templates, thực thi các kiểm tra trong phiên được người học cung cấp, tạo issue/labels, thu thập log và soạn báo cáo. Người học đã tự mở Learner Lab, cung cấp credentials qua cửa sổ cục bộ và xác nhận budget. Việc agent thực thi không tự chứng minh sinh viên đã tự làm/hiểu; worklog và kiểm chứng cá nhân đang chờ sinh viên bổ sung.
+Codex hỗ trợ code, tests, IaC, thực thi triển khai/kiểm tra theo phiên được cấp quyền và tổng hợp báo cáo. Sinh viên cấu hình Discord, mở Lab, gửi tin thử và review luồng code. Khai báo AI theo từng tuần được nộp riêng; worklog tách hoạt động cá nhân với các lệnh agent thực thi.

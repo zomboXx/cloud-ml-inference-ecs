@@ -1,0 +1,154 @@
+{
+  "captured_at": "2026-12-24T23:33:54.411715+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "status": "passed",
+    "mode": "delete",
+    "scope": {
+      "guild_ids": [
+        1437087985605546026
+      ],
+      "delete_channels": [
+        1585472356879695995
+      ]
+    },
+    "path": [
+      "Discord Gateway",
+      "EC2 gateway in VPC",
+      "internal ALB",
+      "ECS Fargate ONNX API",
+      "Discord DELETE message"
+    ],
+    "gateway_decisions": [
+      {
+        "cloudwatch_timestamp": 1798129992415,
+        "event": "moderation_decision",
+        "mode": "delete",
+        "message_id": 1585696860155154463,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "status": "unflagged",
+        "reason": "below_threshold",
+        "source": "api",
+        "cache_hit": false,
+        "truncated": false,
+        "processing_ms": 99.227
+      },
+      {
+        "cloudwatch_timestamp": 1798129995948,
+        "event": "moderation_decision",
+        "mode": "delete",
+        "message_id": 1585696875024093185,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "status": "flagged",
+        "reason": "toxicity",
+        "source": "api",
+        "cache_hit": false,
+        "truncated": false,
+        "processing_ms": 64.19
+      },
+      {
+        "cloudwatch_timestamp": 1798130002139,
+        "event": "moderation_decision",
+        "mode": "delete",
+        "message_id": 1585696901284499608,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "status": "unflagged",
+        "reason": "below_threshold",
+        "source": "cache",
+        "cache_hit": true,
+        "truncated": false,
+        "processing_ms": 0.058
+      },
+      {
+        "cloudwatch_timestamp": 1798130003758,
+        "event": "moderation_decision",
+        "mode": "delete",
+        "message_id": 1585696907768897629,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "status": "flagged",
+        "reason": "spam_duplicate",
+        "source": "policy",
+        "cache_hit": false,
+        "truncated": false,
+        "processing_ms": 0.025
+      }
+    ],
+    "gateway_actions": [
+      {
+        "cloudwatch_timestamp": 1798129996336,
+        "event": "moderation_action",
+        "mode": "delete",
+        "message_id": 1585696875024093185,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "outcome": "deleted",
+        "reason": "toxicity"
+      },
+      {
+        "cloudwatch_timestamp": 1798130003927,
+        "event": "moderation_action",
+        "mode": "delete",
+        "message_id": 1585696907768897629,
+        "guild_id": 1437087985605546026,
+        "channel_id": 1585472356879695995,
+        "outcome": "deleted",
+        "reason": "spam_duplicate"
+      }
+    ],
+    "discord_after": [
+      {
+        "message_id": 1585696860155154463,
+        "http_status": 200,
+        "exists": true,
+        "content": "Thank you for your help.",
+        "timestamp": "2026-12-24T16:33:12.284000+00:00"
+      },
+      {
+        "message_id": 1585696875024093185,
+        "http_status": 404,
+        "exists": false
+      },
+      {
+        "message_id": 1585696901284499608,
+        "http_status": 200,
+        "exists": true,
+        "content": "Thank you for your help.",
+        "timestamp": "2026-12-24T16:33:22.090000+00:00"
+      },
+      {
+        "message_id": 1585696907768897629,
+        "http_status": 404,
+        "exists": false
+      }
+    ],
+    "api_predict_events": [
+      {
+        "timestamp": 1798129992411,
+        "message": "INFO:     10.42.1.232:44946 - \"POST /predict HTTP/1.1\" 200 OK",
+        "ingestionTime": 1798129996535
+      },
+      {
+        "timestamp": 1798129995945,
+        "message": "INFO:     10.42.1.232:44946 - \"POST /predict HTTP/1.1\" 200 OK",
+        "ingestionTime": 1798129996535
+      }
+    ],
+    "summary": {
+      "messages": 4,
+      "retained": 2,
+      "deleted": 2,
+      "expected_outcomes_matched": 4,
+      "api_predict_calls": 2
+    },
+    "limitations": [
+      "Functional test with student-posted messages; not a model-quality or load benchmark",
+      "Deleted message bodies are not reconstructed; actions are verified by message ID and Discord 404 responses"
+    ]
+  }
+}

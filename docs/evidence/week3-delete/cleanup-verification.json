@@ -1,0 +1,14 @@
+{
+  "captured_at": "2026-12-24T23:41:46.355944+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "active_project_ec2": 0,
+    "project_vpcs_remaining": 0,
+    "project_volumes_remaining": 0,
+    "gateway_parameters_remaining": 0,
+    "gateway_log_groups_remaining": 0,
+    "dashboards_remaining": 0
+  }
+}

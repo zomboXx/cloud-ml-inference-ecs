@@ -1,0 +1,36 @@
+{
+  "captured_at": "2026-12-24T23:33:48.665650+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "ScalableTargets": [
+      {
+        "ServiceNamespace": "ecs",
+        "ResourceId": "service/cloud-ml-inference-ecs/cloud-ml-inference-ecs-api",
+        "ScalableDimension": "ecs:service:DesiredCount",
+        "MinCapacity": 1,
+        "MaxCapacity": 2,
+        "RoleARN": "arn:aws:iam::905418371575:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService",
+        "CreationTime": "2026-12-24 22:42:54.626000+07:00",
+        "SuspendedState": {
+          "DynamicScalingInSuspended": false,
+          "DynamicScalingOutSuspended": false,
+          "ScheduledScalingSuspended": false
+        },
+        "ScalableTargetARN": "arn:aws:application-autoscaling:us-east-1:905418371575:scalable-target/0ec515e409caf0694291bc4530c715f0b9c2"
+      }
+    ],
+    "ResponseMetadata": {
+      "RequestId": "9775f847-d9e3-4b4f-8107-bbd47b8eee79",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "9775f847-d9e3-4b4f-8107-bbd47b8eee79",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "637",
+        "date": "Thu, 24 Dec 2026 16:33:48 GMT"
+      },
+      "RetryAttempts": 0
+    }
+  }
+}

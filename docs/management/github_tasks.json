@@ -59,11 +59,12 @@
     "sprint": 1,
     "title": "Xác nhận worklog cá nhân và báo cáo tuần 1",
     "estimate_hours": 1,
-    "status": "blocked",
+    "status": "done",
     "number": 17,
     "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/17",
     "milestone": 1,
-    "parent_issue": 6
+    "parent_issue": 6,
+    "resolution": "Báo cáo đã được GVHD duyệt; giữ nguyên giờ cũ chưa xác định, yêu cầu ghi giờ chuyển sang tuần 3."
   },
   {
     "task_id": "S2-01",
@@ -147,10 +148,41 @@
     "sprint": 2,
     "title": "Báo cáo tuần 2, worklog và AI Declaration",
     "estimate_hours": 1.5,
-    "status": "blocked",
+    "status": "done",
     "number": 25,
     "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/25",
     "milestone": 2,
-    "parent_issue": 6
+    "parent_issue": 6,
+    "resolution": "Báo cáo đã được GVHD duyệt; giữ nguyên giờ cũ chưa xác định, yêu cầu ghi giờ chuyển sang tuần 3."
+  },
+  {
+    "task_id": "S3-01",
+    "sprint": 3,
+    "title": "Bảo mật, CloudWatch, IaC và cleanup",
+    "status": "done",
+    "number": 9,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/9",
+    "milestone": 3,
+    "parent_issue": null
+  },
+  {
+    "task_id": "S3-02",
+    "sprint": 3,
+    "title": "Discord gọi API AWS và xóa tin theo phạm vi",
+    "status": "done",
+    "number": 10,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/10",
+    "milestone": 3,
+    "parent_issue": null
+  },
+  {
+    "task_id": "S3-03",
+    "sprint": 3,
+    "title": "Hoàn thiện và nộp báo cáo tuần 3",
+    "status": "in-progress",
+    "number": 26,
+    "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/26",
+    "milestone": 3,
+    "parent_issue": null
   }
 ]

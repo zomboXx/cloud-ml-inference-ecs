@@ -1,29 +1,22 @@
-# Trạng thái kiểm chứng ngày 18/12/2026
+# Trạng thái triển khai tuần 3
 
-## Đã thực hiện
+## Đã hoàn thành
 
-- Solo: Nguyễn Đức Phát, 24110296. Ảnh đề tài mới hiển thị đã duyệt.
-- Giữ 4 milestone và backlog gốc ngày 10/12, bổ sung 14 task có acceptance criteria, estimate và bằng chứng; 12 task kỹ thuật đã hoàn thành, 2 task còn chờ ngày/giờ thực tế worklog.
-- Model unitary/toxic-bert tiếng Anh, bản ONNX FP32 do Xenova chuyển đổi, pin revision và đối chiếu hash. Không tự nhận huấn luyện/export weights.
-- 17 tests local đạt; kiểm tra input, scores, truncation, batch, startup và chính sách spam/cache. Đây không phải accuracy/F1 benchmark.
-- Trong Learner Lab us-east-1: VPC hai AZ, S3/ECR, ECS Fargate 1 vCPU/4 GiB, internal ALB, LabRole/LabInstanceProfile; tags Project/Owner.
-- Docker build/run/push trên EC2 t3.small tạm trong đúng Learner Lab vì Docker Desktop local chưa chạy Linux Engine.
-- API qua ALB: health ready, dự đoán thật hai câu mẫu, invalid input trả 422. CloudWatch logs và policy scaling 1–2 task đã cấu hình; chưa benchmark scale-out/in hoặc tối ưu target.
-- Hai báo cáo Word/PDF/Markdown được lập ngày 18/12: tuần 1 là bản bổ sung sau hạn 11/12; tuần 2 có core AWS và minh chứng thực.
-- Cleanup đã kiểm tra: API/foundation stacks deleted; EC2 tạm terminated; còn 0 EC2 hoạt động, 0 VPC, 0 EBS volume thuộc tag dự án. Không tác động stack seed của lab.
+- FastAPI và ONNX Runtime phục vụ model toxic-bert tiếng Anh trên ECS Fargate; ECR, S3, ALB nội bộ và Application Auto Scaling.
+- Gateway Discord trên EC2 trong VPC gọi API qua ALB; chỉ xử lý các server được cấu hình, toxicity theo channel, spam theo server và cache TTL 60 giây.
+- Hai chế độ observe/delete; delete yêu cầu danh sách channel riêng và quyền Manage Messages. Nội dung bị cắt, kết quả review, lỗi API và ngoài phạm vi không bị xóa.
+- 78 tests local đạt. Lần thử AWS delete với bốn tin mới giữ hai tin hợp lệ và xóa hai tin toxic/spam; CloudWatch và Discord REST được đối chiếu theo message ID. Hai request /predict tương ứng.
+- Token qua SSM SecureString; container non-root/read-only; Security Groups giới hạn luồng client → ALB → task.
+- CloudWatch logs, dashboard ECS/ALB và hai alarm target tracking. Scaling min 1/max 2 task đã cấu hình, chưa kiểm thử scale-out/in dưới tải.
+- Đã cleanup cả hai phiên AWS ngày 24/12; kết quả kiểm tra tài nguyên dự án đều về 0. Stack seed của Lab được giữ nguyên.
+- Báo cáo tuần 1 và tuần 2 R2 đã được GVHD duyệt. Giờ cũ không xác định được giữ nguyên; nhật ký tuần 3 và khai báo AI được quản lý riêng ngoài repository.
 
-## Còn phải hoàn thiện
+## Còn lại
 
-- Sinh viên bổ sung ngày/giờ thực tế, tự chạy lại/đối chiếu và giải thích code/cấu hình; chưa xác nhận đủ 8 giờ/tuần. Không quy thời gian agent thành giờ của sinh viên.
-- Chưa nộp báo cáo lên projects-fit; chưa có xác nhận chấp thuận nộp muộn tuần 1.
-- Tuần 3: gateway Discord, chính sách hành động, secrets và monitoring hoàn chỉnh.
-- Tuần 4: benchmark latency/throughput/scaling, so sánh SageMaker, chi phí thực và demo cuối kỳ. SageMaker mới kiểm tra list/quota, chưa có endpoint so sánh.
-- Budget đầu phiên là 0/50 USD do người học xác nhận. Cost Explorer trả dữ liệu estimated/chưa đủ; không khẳng định chi phí sau phiên bằng 0.
+- Sinh viên xem và nộp bản báo cáo tuần 3 cập nhật, khai báo AI trên biểu mẫu.
+- Tuần 4: benchmark latency/throughput, scale-out/in, so sánh SageMaker theo quyền Learner Lab, chi phí, báo cáo cuối và demo.
+- Phạm vi kiểm chứng là chức năng. Chưa có accuracy/F1 trên tập đại diện hoặc đánh giá ngưỡng 0,9.
 
-## Liên kết
+## Nguồn
 
-[Scope](SCOPE.md) · [Kanban](management/KANBAN.md) · [Bằng chứng](EVIDENCE.md) · [Cleanup](evidence/aws/cleanup-verification.json) · [Tuần 1](reports/week1.md) · [Tuần 2](reports/week2.md)
-
-## AI Declaration
-
-Codex hỗ trợ nghiên cứu, code/tests/templates, GitHub, thực thi kiểm tra trên phiên lab do người học mở, thu minh chứng và soạn báo cáo. Người học xác nhận solo, mở lab và nhập credentials cục bộ. Việc tự kiểm chứng/hiểu và thời gian thực tế của sinh viên cần xác nhận riêng. Prototype chữ số ngày 15/12 được giữ trong lịch sử commit 41c16bb; các số liệu chữ số không áp dụng cho toxicity.
+[Luồng observe](evidence/week3/end-to-end-discord-aws.json) · [Luồng delete](evidence/week3-delete/end-to-end-delete.json) · [Cleanup](evidence/week3-delete/cleanup-verification.json) · [Resource audit](evidence/week3-delete/cleanup-resource-audit.json) · [Gateway](discord-gateway.md) · [Triển khai](aws-week3.md) · [Kanban](management/KANBAN.md)

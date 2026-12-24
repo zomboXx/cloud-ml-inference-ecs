@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-12-24T22:31:38.363892+07:00",
+  "account_id": "905418371575",
+  "region": "us-east-1",
+  "source": "AWS SDK API or original SSM command output",
+  "data": {
+    "mode": "delete",
+    "guild_ids": [
+      1437087985605546026
+    ],
+    "toxicity_channels": [
+      1585472356879695995
+    ],
+    "delete_channels": [
+      1585472356879695995
+    ],
+    "threshold": 0.9,
+    "local_configuration_unchanged": true
+  }
+}

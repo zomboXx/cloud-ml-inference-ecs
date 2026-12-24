@@ -1,10 +1,10 @@
 # English toxicity inference on ECS Fargate
 
-Đồ án: **Deploying an ML inference API (FastAPI + ONNX Runtime) on ECS with auto scaling**. Ngữ cảnh là kiểm duyệt tin nhắn tiếng Anh cho Discord; checkpoint tuần 2 triển khai phần API cốt lõi trên AWS Academy Learner Lab. Sinh viên: Nguyễn Đức Phát, 24110296, solo, lớp CLCO332779_04. GVHD: Huỳnh Xuân Phụng.
+Đồ án: **Deploying an ML inference API (FastAPI + ONNX Runtime) on ECS with auto scaling**. Ngữ cảnh là kiểm duyệt tin nhắn tiếng Anh cho Discord; tuần 2 triển khai API cốt lõi, tuần 3 tích hợp Discord và xóa tin theo phạm vi trên AWS Academy Learner Lab. Sinh viên: Nguyễn Đức Phát, 24110296, solo, lớp CLCO332779_04. GVHD: Huỳnh Xuân Phụng.
 
 [Phạm vi](docs/SCOPE.md) · [Kanban](docs/management/KANBAN.md) · [Issues](https://github.com/zomboXx/cloud-ml-inference-ecs/issues) · [Milestones](https://github.com/zomboXx/cloud-ml-inference-ecs/milestones) · [Bằng chứng](docs/EVIDENCE.md) · [Trạng thái kiểm chứng](docs/STATUS.md)
 
-![Kiến trúc v1; gateway Discord là kế hoạch tuần 3](docs/architecture-v1.png)
+![Thiết kế kiến trúc v1; kết quả tích hợp gateway tuần 3 được trình bày bên dưới](docs/architecture-v1.png)
 
 ## Model và API
 
@@ -22,7 +22,7 @@ Python 3.12 và [uv](https://docs.astral.sh/uv/), tại thư mục repo trong Po
 
 ```powershell
 $env:UV_CACHE_DIR = Join-Path $env:TEMP 'cloud-ml-ecs-uv-cache'
-uv sync --frozen --extra test --extra aws
+uv sync --frozen --extra test --extra aws --extra bot
 uv run --no-sync python scripts/download_model.py
 uv run --no-sync pytest -q
 uv run --no-sync uvicorn app.main:app --host 127.0.0.1 --port 8000
@@ -40,7 +40,7 @@ Swagger: <http://127.0.0.1:8000/docs>. Bộ kiểm thử bao gồm API, policy/c
 
 ## Discord gateway
 
-Gateway chạy chế độ observe. Ngày 24/12/2026 đã kiểm chứng bốn tin Discord thật qua EC2 gateway trong VPC → internal ALB → API Fargate: hai request suy luận, một cache hit và một quyết định spam lặp. Xem [minh chứng end-to-end](docs/evidence/week3/end-to-end-discord-aws.json), [hướng dẫn gateway](docs/discord-gateway.md) và [triển khai AWS tuần 3](docs/aws-week3.md). [Kiểm tra cleanup](docs/evidence/week3/cleanup-verification.json) ghi nhận tài nguyên của phiên đã được dọn.
+Gateway có hai chế độ observe/delete; mặc định observe. Delete chỉ tác động trong channel có danh sách cho phép riêng và quyền Manage Messages. Ngày 24/12/2026 đã kiểm chứng Discord thật qua EC2 gateway trong VPC → internal ALB → API Fargate: hai tin hợp lệ được giữ, tin toxic và spam bị xóa; bốn quyết định tạo hai request suy luận. Xem [minh chứng delete](docs/evidence/week3-delete/end-to-end-delete.json), [lần thử observe](docs/evidence/week3/end-to-end-discord-aws.json), [hướng dẫn gateway](docs/discord-gateway.md) và [triển khai AWS tuần 3](docs/aws-week3.md). [Cleanup](docs/evidence/week3-delete/cleanup-verification.json) và [resource audit](docs/evidence/week3-delete/cleanup-resource-audit.json) ghi nhận tài nguyên của phiên đã được dọn.
 
 ## Container
 
@@ -60,29 +60,28 @@ Chỉ dùng `us-east-1`/`us-west-2`, `LabRole` và `LabInstanceProfile` có sẵ
 ```powershell
 uv run --no-sync python scripts/configure_lab.py
 uv run --no-sync python infra/templates.py
-uv run --no-sync python scripts/aws_lab.py foundation
-uv run --no-sync python scripts/aws_lab.py start-builder
-uv run --no-sync python scripts/aws_lab.py build
-uv run --no-sync python scripts/aws_lab.py deploy
-uv run --no-sync python scripts/aws_lab.py test
+uv run --no-sync python scripts/aws_week3.py foundation
+uv run --no-sync python scripts/aws_week3.py start-builder
+uv run --no-sync python scripts/aws_week3.py build
+uv run --no-sync python scripts/aws_week3.py deploy
+uv run --no-sync python scripts/aws_week3.py test
 ```
 
 Các bước thực hiện: VPC hai AZ, S3 private, ECR, ECS cluster → EC2 t3.small tạm qua SSM → upload model/build source lên S3 → Docker build/run/push ECR → Fargate 1 vCPU/4 GiB sau ALB nội bộ → smoke test từ client trong VPC. Model đóng gói trong image; S3 giữ bản gốc. SG client không mở inbound; task chỉ nhận port 8000 từ ALB. Policy scaling min 1/max 2, target 600 requests/target/phút là điểm khởi đầu chưa benchmark.
 
-Script lưu state triển khai cục bộ trong `evidence-private/` (bị ignore), không chứa credentials. Các kết quả kiểm chứng được lưu tại `docs/evidence/aws/`, có account/region/time. Bộ script hỗ trợ tạo lại sau cleanup; chưa phải bộ update/rollback tổng quát cho hệ thống production.
+Script lưu state triển khai cục bộ trong `evidence-private/` (bị ignore), không chứa credentials. Raw evidence của tuần 3 được lưu ngoài repository; các JSON được chọn nằm tại `docs/evidence/week3/` và `docs/evidence/week3-delete/`, có account/region/time. Bộ script hỗ trợ tạo lại sau cleanup; chưa phải bộ update/rollback tổng quát cho hệ thống production.
 
 ## Cleanup bắt buộc sau phiên
 
 ```powershell
-uv run --no-sync python scripts/aws_lab.py cleanup
+uv run --no-sync python scripts/aws_week3.py cleanup
 ```
 
 Xóa stack API, terminate EC2 tạm, xóa objects trong đúng bucket của dự án và xóa foundation stack/ECR. Script kiểm tra account, tên bucket và tag instance trước khi dọn. Không xóa tài nguyên khác của lab. Bằng chứng được lưu trong Git trước khi kết thúc; ảnh/log mô tả trạng thái tại thời điểm kiểm chứng, không khẳng định endpoint luôn online.
 
-Budget ban đầu 50 USD do sinh viên xác nhận; cần xem lại dashboard sau phiên vì billing cập nhật trễ. Không mặc định hết phiên lab thì ALB/ECR/S3 và mọi tài nguyên khác tự hết phí. Credit cá nhân không dùng thay Learner Lab.
 
 ## Workload, worklog và AI
 
-[Worklog tuần 1](docs/management/worklog_week1.csv) và [tuần 2](docs/management/worklog_week2.csv) giữ estimate tách biệt ngày/giờ thực. Người học chưa xác nhận thời gian chi tiết, nên chưa tự ghi đủ 8 giờ/tuần. Xem [quy trình và AI Declaration](docs/management/PROCESS.md).
+Worklog cá nhân, báo cáo Word/PDF, ảnh gốc và khai báo AI theo tuần lưu ngoài repository. [Quy trình](docs/management/PROCESS.md) và [Kanban](docs/management/KANBAN.md) liên kết task với source/minh chứng được chọn.
 
-Codex hỗ trợ source/tests/templates, kiểm tra, minh chứng và tài liệu trong phiên do sinh viên cung cấp. Sinh viên cần tự chạy lại, hiểu và giải thích trước khi nộp/bảo vệ. Gateway đã được kiểm chứng trên AWS ở chế độ observe; benchmark tải, kiểm chứng scale-out/in và so sánh SageMaker là các đầu việc tiếp theo.
+Codex hỗ trợ code/tests/IaC, thực thi kiểm tra và tổng hợp báo cáo; sinh viên cấu hình Discord, mở Lab, gửi tin thử và review luồng code. Bộ kiểm thử local có 78 tests đạt. Các phần còn lại là benchmark tải, kiểm chứng scale-out/in, so sánh SageMaker, chi phí và demo cuối kỳ.
