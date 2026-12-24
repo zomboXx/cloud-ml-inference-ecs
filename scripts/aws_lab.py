@@ -24,7 +24,10 @@ def save(path, data):
 
 
 class Lab:
-    def __init__(self):
+    def __init__(self, state_path=None, evidence_dir=None, image_prefix="week2"):
+        self.state_path = Path(state_path) if state_path is not None else STATE
+        self.evidence_dir = Path(evidence_dir) if evidence_dir is not None else EVIDENCE
+        self.image_prefix = image_prefix
         self.session = boto3.Session(profile_name="learner-lab-ml")
         if self.session.region_name not in {"us-east-1", "us-west-2"}:
             raise ValueError("Only Learner Lab regions are allowed")
@@ -33,16 +36,16 @@ class Lab:
             raise ValueError("Expected the Learner Lab voclabs session; do not use a personal account")
         self.account, self.region = identity["Account"], self.session.region_name
         self.role = f"arn:aws:iam::{self.account}:role/LabRole"
-        self.state = json.loads(STATE.read_text()) if STATE.exists() else {}
+        self.state = json.loads(self.state_path.read_text()) if self.state_path.exists() else {}
         if self.state and self.state.get("account") != self.account:
             raise ValueError("State belongs to a different account")
         self.state.update(account=self.account, region=self.region)
 
     def record(self, name, data):
-        save(EVIDENCE / f"{name}.json", {"captured_at": datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).isoformat(), "account_id": self.account, "region": self.region, "source": "AWS SDK API or original SSM command output", "data": data})
+        save(self.evidence_dir / f"{name}.json", {"captured_at": datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).isoformat(), "account_id": self.account, "region": self.region, "source": "AWS SDK API or original SSM command output", "data": data})
 
     def persist(self):
-        save(STATE, self.state)
+        save(self.state_path, self.state)
 
     def stack(self, name, template, parameters=None):
         client = self.session.client("cloudformation")
@@ -51,6 +54,9 @@ class Lab:
         self.record(f"validate-{template}", validation)
         try:
             existing = client.describe_stacks(StackName=name)["Stacks"][0]
+            tags = {item["Key"]: item["Value"] for item in existing.get("Tags", [])}
+            if tags.get("Project") != PROJECT or tags.get("Owner") != OWNER:
+                raise ValueError("Existing stack tags do not match this project")
             print(f"Existing {name}: {existing['StackStatus']}", flush=True)
         except ClientError as error:
             if error.response["Error"]["Code"] != "ValidationError":
@@ -132,7 +138,7 @@ class Lab:
         for name in ["model.onnx", "tokenizer.json", "config.json", "manifest.json"]:
             s3.upload_file(str(ROOT / "models" / "toxic-bert" / name), bucket, "models/toxic-bert/" + name)
         self.record("s3-artifacts", s3.list_objects_v2(Bucket=bucket)["Contents"])
-        tag = "week2-" + datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+        tag = self.image_prefix + "-" + datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
         uri = foundation["RepositoryUri"] + ":" + tag
         self.state["image"] = uri
         self.persist()

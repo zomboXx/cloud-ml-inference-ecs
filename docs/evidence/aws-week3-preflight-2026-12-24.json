@@ -1,0 +1,24 @@
+{
+  "recorded_at_utc": "2026-12-24 03:41:54 UTC",
+  "kind": "transcribed_actual_local_test_output",
+  "command": ".venv/Scripts/python.exe -m pytest -q",
+  "result": {
+    "passed": 51,
+    "failed": 0,
+    "duration_seconds": 4.67,
+    "warnings": 1
+  },
+  "new_checks": [
+    "Week 3 state and evidence isolation from week 2",
+    "Gateway secret uses SecureString and metadata-only evidence",
+    "Refuse overwriting a parameter owned by a different project",
+    "SSM startup command contains no token and runs a hardened container",
+    "Gateway build context excludes model and credentials",
+    "Compute cleanup occurs before optional secret cleanup"
+  ],
+  "limitations": [
+    "Unit and local ONNX integration tests only",
+    "AWS week 3 deployment is pending valid Learner Lab credentials",
+    "Container build on Linux has not yet been verified"
+  ]
+}

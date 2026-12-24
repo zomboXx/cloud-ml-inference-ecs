@@ -48,6 +48,8 @@ Mỗi quyết định tạo một dòng JSON có message/server/channel ID, tr�
 
 ## Đưa lên AWS Learner Lab
 
+Các lệnh triển khai, cấp token qua SecureString, thu CloudWatch logs và cleanup được mô tả tại [hướng dẫn AWS tuần 3](aws-week3.md).
+
 ALB tuần 2 là **internal**, nên gateway phải chạy trong cùng VPC hoặc mạng có kết nối phù hợp. Gateway dùng SG client đã được ALB cho phép và cần kết nối outbound tới Discord. Chạy gateway trên máy cá nhân không tự tạo được đường truy cập ALB này.
 
 Trình tự kiểm chứng là dựng lại hạ tầng từ IaC tuần 2, build/deploy API, chờ target healthy, chạy gateway trong VPC với URL ALB rồi gửi các tin thử từ Discord. Cần chuẩn bị cách cấp token cho tiến trình gateway trước khi triển khai; không chèn token vào source, image, CloudFormation hoặc lệnh SSM được lưu làm minh chứng. Kết thúc phiên phải lưu log/ảnh phù hợp và cleanup tài nguyên.

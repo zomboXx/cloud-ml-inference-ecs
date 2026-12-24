@@ -176,6 +176,12 @@ train = [
     { name = "skl2onnx" },
 ]
 
+[package.dev-dependencies]
+gateway = [
+    { name = "discord-py" },
+    { name = "httpx" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "boto3", marker = "extra == 'aws'", specifier = ">=1.35,<2" },
@@ -192,6 +198,12 @@ requires-dist = [
     { name = "uvicorn", specifier = ">=0.34,<1" },
 ]
 provides-extras = ["train", "test", "aws", "bot"]
+
+[package.metadata.requires-dev]
+gateway = [
+    { name = "discord-py", specifier = ">=2.5,<3" },
+    { name = "httpx", specifier = ">=0.28,<1" },
+]
 
 [[package]]
 name = "cloudpickle"
