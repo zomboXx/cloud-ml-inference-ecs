@@ -7,6 +7,7 @@ from unittest.mock import Mock
 import pytest
 
 from app.gateway import GatewaySettings
+from app.actions import ActionSettings
 from scripts import aws_lab, aws_week3
 
 
@@ -20,7 +21,8 @@ def lab_fixture(monkeypatch):
     lab.record = Mock()
     lab.command = Mock()
     monkeypatch.setattr(aws_week3, "load_config", lambda: SimpleNamespace(
-        token="test-placeholder-token", settings=GatewaySettings(frozenset({1}), frozenset({10}))))
+        token="test-placeholder-token", settings=GatewaySettings(frozenset({1}), frozenset({10})),
+        actions=ActionSettings()))
     return lab
 
 
@@ -52,6 +54,7 @@ def test_gateway_secret_uses_secure_string_without_recording_value(monkeypatch):
     stored = json.loads(options["Value"])
     assert stored["api_url"] == "http://internal-alb.example"
     assert stored["token"] == "test-placeholder-token"
+    assert stored["mode"] == "observe" and stored["delete_channels"] == []
     assert "test-placeholder-token" not in repr(lab.record.call_args_list) + repr(lab.state)
 
 
@@ -63,6 +66,20 @@ def test_foreign_parameter_is_not_overwritten(monkeypatch):
     with pytest.raises(ValueError, match="tags"):
         lab.configure_gateway_secret()
     ssm.put_parameter.assert_not_called()
+
+
+def test_gateway_secret_preserves_explicit_delete_scope(monkeypatch):
+    lab = lab_fixture(monkeypatch)
+    monkeypatch.setattr(aws_week3, "load_config", lambda: SimpleNamespace(
+        token="test-placeholder-token", settings=GatewaySettings(frozenset({1}), frozenset({10})),
+        actions=ActionSettings("delete", frozenset({10}))))
+    ssm = lab.session.client.return_value
+    ssm.describe_parameters.return_value = {"Parameters": []}
+    ssm.put_parameter.return_value = {"Version": 1}
+    lab.configure_gateway_secret()
+    stored = json.loads(ssm.put_parameter.call_args.kwargs["Value"])
+    assert stored["mode"] == "delete" and stored["delete_channels"] == [10]
+    assert "test-placeholder-token" not in repr(lab.record.call_args_list)
 
 
 def test_gateway_start_commands_do_not_contain_token(monkeypatch):
@@ -81,7 +98,7 @@ def test_gateway_start_commands_do_not_contain_token(monkeypatch):
 def test_gateway_build_context_does_not_include_model_or_credentials(monkeypatch, tmp_path):
     lab = lab_fixture(monkeypatch)
     lab.state["foundation"] = {"Bucket": "project-bucket", "RepositoryUri": "registry/project"}
-    names = ("app/__init__.py", "app/gateway.py", "app/policy.py", "app/discord_bot.py",
+    names = ("app/__init__.py", "app/gateway.py", "app/policy.py", "app/discord_bot.py", "app/actions.py",
              "requirements-gateway.txt", "Dockerfile.gateway")
     for name in names + ("models/model.onnx", "evidence-private/discord.json"):
         path = tmp_path / name

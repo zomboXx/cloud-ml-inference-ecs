@@ -161,7 +161,8 @@ def test_invalid_settings_are_rejected(options):
 
 def test_runtime_config_never_exposes_token(tmp_path, monkeypatch):
     from app.discord_bot import load_config
-    for key in ("DISCORD_BOT_TOKEN", "DISCORD_GUILD_IDS", "TOXICITY_CHANNEL_IDS", "INFERENCE_API_URL", "TOXICITY_THRESHOLD"):
+    for key in ("DISCORD_BOT_TOKEN", "DISCORD_GUILD_IDS", "TOXICITY_CHANNEL_IDS", "INFERENCE_API_URL",
+                "TOXICITY_THRESHOLD", "MODERATION_MODE", "DELETE_CHANNEL_IDS"):
         monkeypatch.delenv(key, raising=False)
     path = tmp_path / "config.json"
     path.write_text(json.dumps({"token": "test-only-placeholder", "guild_ids": [1], "toxicity_channels": [10]}))

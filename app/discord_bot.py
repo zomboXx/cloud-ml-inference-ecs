@@ -1,4 +1,4 @@
-"""Observe a configured test guild; results go to stdout, with no Discord writes."""
+"""Observe by default; optionally delete flagged messages in allowlisted channels."""
 import argparse
 from dataclasses import dataclass, field
 import json
@@ -9,6 +9,7 @@ from pathlib import Path
 import discord
 import httpx
 
+from app.actions import ActionSettings, apply_action
 from app.gateway import GatewaySettings, InferenceClient, InferenceUnavailable, Message, ModerationGateway
 
 DEFAULT_CONFIG = Path.home() / ".config" / "cloud-ml-inference-ecs" / "discord.json"
@@ -19,6 +20,7 @@ logger = logging.getLogger("moderation.gateway")
 class RuntimeConfig:
     settings: GatewaySettings
     token: str = field(repr=False)
+    actions: ActionSettings = field(default_factory=ActionSettings)
 
 
 def load_config(path=DEFAULT_CONFIG):
@@ -32,7 +34,8 @@ def load_config(path=DEFAULT_CONFIG):
             raise ValueError("Discord configuration must be a JSON object")
     aliases = {"token": "DISCORD_BOT_TOKEN", "guild_ids": "DISCORD_GUILD_IDS",
                "toxicity_channels": "TOXICITY_CHANNEL_IDS", "api_url": "INFERENCE_API_URL",
-               "threshold": "TOXICITY_THRESHOLD"}
+               "threshold": "TOXICITY_THRESHOLD", "mode": "MODERATION_MODE",
+               "delete_channels": "DELETE_CHANNEL_IDS"}
     for key, environment in aliases.items():
         if environment in os.environ:
             data[key] = os.environ[environment]
@@ -41,24 +44,29 @@ def load_config(path=DEFAULT_CONFIG):
         raise ValueError("Configure a Discord bot token locally")
     try:
         def ids(value):
+            if value == "":
+                return frozenset()
             return frozenset(int(item) for item in value.split(",")) if isinstance(value, str) else frozenset(value)
         settings = GatewaySettings(guild_ids=ids(data.get("guild_ids", [])),
                                    toxicity_channels=ids(data.get("toxicity_channels", [])),
                                    api_url=data.get("api_url", "http://127.0.0.1:8000"),
                                    threshold=float(data.get("threshold", 0.9)))
+        actions = ActionSettings(mode=data.get("mode", "observe"),
+                                 delete_channels=ids(data.get("delete_channels", [])))
     except (TypeError, ValueError, AttributeError):
-        raise ValueError("Check guild IDs, channel IDs, API URL and threshold in the local configuration") from None
-    return RuntimeConfig(settings, token.strip())
+        raise ValueError("Check IDs, API URL, threshold, mode and delete channel allowlist in the local configuration") from None
+    return RuntimeConfig(settings, token.strip(), actions)
 
 
 class ModerationBot(discord.Client):
-    def __init__(self, settings):
+    def __init__(self, settings, actions=None):
         intents = discord.Intents.none()
         intents.guilds = True
         intents.guild_messages = True
         intents.message_content = True
         super().__init__(intents=intents, max_messages=None)
         self.settings = settings
+        self.action_settings = actions or ActionSettings()
         self.http_client = None
         self.engine = None
 
@@ -73,9 +81,10 @@ class ModerationBot(discord.Client):
         self.engine = ModerationGateway(self.settings, inference)
 
     async def on_ready(self):
-        logger.info(json.dumps({"event": "gateway_ready", "mode": "observe",
+        logger.info(json.dumps({"event": "gateway_ready", "mode": self.action_settings.mode,
                                 "allowed_guilds": len(self.settings.guild_ids),
-                                "toxicity_channels": len(self.settings.toxicity_channels)}))
+                                "toxicity_channels": len(self.settings.toxicity_channels),
+                                "delete_channels": len(self.action_settings.delete_channels)}))
 
     async def on_message(self, message):
         incoming = Message(guild_id=message.guild.id if message.guild else None,
@@ -84,7 +93,10 @@ class ModerationBot(discord.Client):
                            is_self=bool(self.user and message.author.id == self.user.id),
                            is_webhook=message.webhook_id is not None)
         decision = await self.engine.handle(incoming)
-        logger.info(json.dumps(decision.event(incoming), separators=(",", ":")))
+        logger.info(json.dumps(decision.event(incoming, self.action_settings.mode), separators=(",", ":")))
+        if decision.status == "flagged":
+            result = await apply_action(message, incoming, decision, self.settings.guild_ids, self.action_settings)
+            logger.info(json.dumps(result.event(incoming, self.action_settings.mode), separators=(",", ":")))
 
     async def on_error(self, event_method, *args, **kwargs):
         # The default handler logs traceback details; avoid capturing user payloads.
@@ -99,7 +111,7 @@ class ModerationBot(discord.Client):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Discord gateway in observe mode")
+    parser = argparse.ArgumentParser(description="Discord gateway; observe by default, optional scoped deletion")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG,
                         help="Private local JSON file; default is outside the repository")
     args = parser.parse_args()
@@ -111,7 +123,7 @@ def main():
     # Log only gateway events; no HTTP debug logging or Discord message payloads.
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("discord").setLevel(logging.WARNING)
-    bot = ModerationBot(config.settings)
+    bot = ModerationBot(config.settings, config.actions)
     try:
         bot.run(config.token, log_handler=None)
     except InferenceUnavailable as error:

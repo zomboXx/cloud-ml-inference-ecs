@@ -45,7 +45,7 @@ class Week3Lab(Lab):
         foundation = self.state["foundation"]
         archive = ROOT / "evidence-private" / "gateway-source.tar.gz"
         with tarfile.open(archive, "w:gz") as tar:
-            for name in ("app/__init__.py", "app/gateway.py", "app/policy.py", "app/discord_bot.py",
+            for name in ("app/__init__.py", "app/gateway.py", "app/policy.py", "app/discord_bot.py", "app/actions.py",
                          "requirements-gateway.txt", "Dockerfile.gateway"):
                 tar.add(ROOT / name, arcname=name)
         bucket = foundation["Bucket"]
@@ -77,7 +77,8 @@ class Week3Lab(Lab):
                 ResourceType="Parameter", ResourceId=PARAMETER)["TagList"]})
         value = {"token": config.token, "guild_ids": sorted(config.settings.guild_ids),
                  "toxicity_channels": sorted(config.settings.toxicity_channels),
-                 "api_url": self.state["inference"]["ApiUrl"], "threshold": config.settings.threshold}
+                 "api_url": self.state["inference"]["ApiUrl"], "threshold": config.settings.threshold,
+                 "mode": config.actions.mode, "delete_channels": sorted(config.actions.delete_channels)}
         self.state["gateway_parameter"] = PARAMETER
         self.persist()
         options = {"Name": PARAMETER, "Type": "SecureString", "Value": json.dumps(value),

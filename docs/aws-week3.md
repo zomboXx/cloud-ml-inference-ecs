@@ -14,6 +14,8 @@ Nhập credentials Learner Lab mới bằng `scripts/configure_lab.py`; profile 
 
 Token được đọc từ cấu hình Discord cục bộ và lưu vào SSM Parameter Store dạng **SecureString**, kèm tag Project/Owner. Script chỉ ghi tên, loại và version parameter. Lệnh SSM trên EC2 chứa tên parameter; AWS CLI lấy giá trị vào tệp trong `/run`, không in ra stdout. Tệp có mode `0400`, owner UID 10001 và được mount chỉ đọc vào container. Token không nằm trong image, biến môi trường container, CloudFormation hoặc nội dung lệnh SSM.
 
+`mode` và `delete_channels` được chuyển cùng cấu hình vào SecureString. Mặc định vẫn là `observe`; để thử chức năng xóa, cấu hình `delete` với danh sách channel thử nghiệm trước khi chạy `start-gateway`. Gateway image bao gồm `app/actions.py`. Cần build lại image khi thay đổi mã hành động; lần triển khai observe trước đó không kiểm chứng việc xóa tin.
+
 Gateway chạy non-root, filesystem chỉ đọc, bỏ Linux capabilities và bật `no-new-privileges`. Log JSON được Docker chuyển thẳng vào `/ecs/cloud-ml-inference-ecs-gateway`, retention ba ngày.
 
 ## Trình tự

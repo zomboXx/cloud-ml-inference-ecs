@@ -64,8 +64,8 @@ class Decision:
     truncated: bool = False
     processing_ms: float = 0.0
 
-    def event(self, message: Message):
-        return {"event": "moderation_decision", "mode": "observe", "message_id": message.message_id,
+    def event(self, message: Message, mode="observe"):
+        return {"event": "moderation_decision", "mode": mode, "message_id": message.message_id,
                 "guild_id": message.guild_id, "channel_id": message.channel_id,
                 "status": self.status, "reason": self.reason, "source": self.source,
                 "cache_hit": self.cache_hit, "truncated": self.truncated,
