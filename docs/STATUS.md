@@ -9,12 +9,11 @@
 - Token qua SSM SecureString; container non-root/read-only; Security Groups giới hạn luồng client → ALB → task.
 - CloudWatch logs, dashboard ECS/ALB và hai alarm target tracking. Scaling min 1/max 2 task đã cấu hình, chưa kiểm thử scale-out/in dưới tải.
 - Đã cleanup cả hai phiên AWS ngày 24/12; kết quả kiểm tra tài nguyên dự án đều về 0. Stack seed của Lab được giữ nguyên.
-- Báo cáo tuần 1 và tuần 2 R2 đã được GVHD duyệt. Giờ cũ không xác định được giữ nguyên; nhật ký tuần 3 và khai báo AI được quản lý riêng ngoài repository.
+- Báo cáo tuần 1, tuần 2 R2 và tuần 3 đã được GVHD duyệt. Giờ cũ không xác định được giữ nguyên; nhật ký cá nhân và khai báo AI được quản lý riêng ngoài repository.
 
 ## Còn lại
 
-- Sinh viên xem và nộp bản báo cáo tuần 3 cập nhật, khai báo AI trên biểu mẫu.
-- Tuần 4: benchmark latency/throughput, scale-out/in, so sánh SageMaker theo quyền Learner Lab, chi phí, báo cáo cuối và demo.
+- Tuần 4: benchmark k6, lưu thời điểm scale-out/in cùng số task, ALBRequestCountPerTarget và CPU; so sánh SageMaker theo quyền Learner Lab, chi phí, báo cáo cuối và demo.
 - Phạm vi kiểm chứng là chức năng. Chưa có accuracy/F1 trên tập đại diện hoặc đánh giá ngưỡng 0,9.
 
 ## Nguồn

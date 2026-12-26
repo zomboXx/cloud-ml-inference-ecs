@@ -179,10 +179,11 @@
     "task_id": "S3-03",
     "sprint": 3,
     "title": "Hoàn thiện và nộp báo cáo tuần 3",
-    "status": "in-progress",
+    "status": "done",
     "number": 26,
     "url": "https://github.com/zomboXx/cloud-ml-inference-ecs/issues/26",
     "milestone": 3,
-    "parent_issue": null
+    "parent_issue": null,
+    "resolution": "Báo cáo tuần 3 đã được GVHD duyệt."
   }
 ]
